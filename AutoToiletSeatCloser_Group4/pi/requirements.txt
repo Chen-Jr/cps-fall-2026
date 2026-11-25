@@ -1,0 +1,2 @@
+nicegui==4.0.0
+# Needs Python 3.11+. MQTT uses shared/mqtt_service.py, so no other package is required.

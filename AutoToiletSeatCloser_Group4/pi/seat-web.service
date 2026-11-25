@@ -1,0 +1,19 @@
+# systemd unit: starts the web app (and the MQTT bridge inside it) at boot. Adjust User and paths, then:
+#   sudo cp seat-web.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now seat-web
+#   journalctl -u seat-web -f        (to watch its output)
+[Unit]
+Description=Toilet seat closer web app
+After=network-online.target mosquitto.service
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/AutoToiletSeatCloser_Group4/pi
+ExecStart=/home/pi/AutoToiletSeatCloser_Group4/pi/.venv/bin/python app.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
