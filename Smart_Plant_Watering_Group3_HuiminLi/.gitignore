@@ -1,0 +1,8 @@
+firmware/libraries/PlantCommon/src/PlantSecretsLocal.h
+firmware/hub/PlantCloudLocal.h
+build/
+*.obj
+*.exe
+*.pdb
+__pycache__/
+~$*.docx
