@@ -1,0 +1,138 @@
+================================================================================
+     EDGE IMPULSE DATA COLLECTION - HARDWARE WIRING & SETUP GUIDE
+================================================================================
+Target MCU : Arduino Nano 33 BLE Sense Rev2 (Powered via Laptop/Pi USB)
+Dataset 1  : Onboard APDS-9960 + External Adafruit AS7343 (14-Ch + Flicker)
+Dataset 2  : External Adafruit INA260 + Adafruit BQ25185 (5V Boost) + 2x Servos
+             + Onboard HS3003 (Temperature & Humidity)
+
+--------------------------------------------------------------------------------
+WHY THIS SETUP WORKS SAFELY WITHOUT A BATTERY OR CAPACITOR:
+--------------------------------------------------------------------------------
+1. USB Power Isolation for the Microcontroller:
+   - During data collection, the Arduino Nano 33 BLE Sense Rev2 is plugged into
+     your Laptop or Raspberry Pi via USB.
+   - Therefore, the Nano gets clean, uninterrupted power from USB!
+   - Do NOT connect the BQ25185 5V output to the Nano's `VIN` pin during USB
+     data collection. Only connect COMMON GROUND (`GND`).
+   - Result: Even if the solar panel enters deep shade and the BQ25185 5V rail
+     drops out completely under the load of the 2 servos (with no battery and
+     no capacitor), the Arduino will NEVER brown out or reset!
+
+2. Why Putting the 2 Servos on BQ25185 5V Output (No Battery / No Cap) Works:
+   - Without a load on the BQ25185, the solar panel would sit at Open-Circuit
+     Voltage (Voc) with 0 mA current.
+   - Connecting the 2x MG90S servos to the BQ25185 5V Boost output gives the
+     solar panel + BQ25185 a real, physical actuator load (identical to your
+     actual tracker design!).
+   - In the Web UI, you can switch Servo Load Mode between:
+     * HOLD   : Keeps PWM active (90°/45°) so servos draw steady holding current.
+     * DITHER : Steps servos ±3° on each sample so INA260 & A3 capture active
+                load current and 5V rail sag under different weather conditions.
+     * DETACH : Turns off servo PWM to measure unloaded open-circuit behavior.
+
+================================================================================
+1. COMPLETE WIRING DIAGRAM (NO BATTERY / NO CAPACITOR DATA COLLECTION)
+================================================================================
+
+  [ Laptop / Raspberry Pi ]
+             |
+             | (USB Cable: Powers Nano + Streams Serial Data at 115200 baud)
+             v
+  +---------------------------------------------------------------------+
+  |                Arduino Nano 33 BLE Sense Rev2                       |
+  |                                                                     |
+  |  Onboard (Internal Wire1 Bus - No wiring needed):                   |
+  |    * APDS-9960 (0x39) -> Red, Green, Blue, Clear, Ambient Lux       |
+  |    * HS3003    (0x44) -> Panel Temperature (°C) & Humidity (%)      |
+  |                                                                     |
+  |  External I2C Bus (Pins A4 = SDA, A5 = SCL, 3.3V, GND):             |
+  |    * A4 (SDA) -------+------------------> To AS7343 SDA & INA260 SDA|
+  |    * A5 (SCL) -------|----+-------------> To AS7343 SCL & INA260 SCL|
+  |    * 3.3V     -------|--+-|-------------> To AS7343 VIN & INA260 VCC|
+  |                                                                     |
+  |  Servo PWM Signals & Voltage Sense:                                 |
+  |    * Pin D9   --------------------------> Pan Servo Signal (Orange) |
+  |    * Pin D10  --------------------------> Tilt Servo Signal (Orange)|
+  |    * Pin A3   <-------------------------- 100k / 100k Divider Mid   |
+  |    * GND      --------------------------> COMMON GROUND BUS (GND)   |
+  +---------------------------------------------------------------------+
+
+
+  [ Solar Panel (+) ] -----> [ INA260 VIN+ ]
+                             [ INA260 VBUS ] (Tie VBUS to VIN+ if separate)
+                             [ INA260 VIN- ] -----> [ BQ25185 DC / SOLAR IN (+) ]
+  [ Solar Panel (-) ] ----------------------------> [ COMMON GROUND BUS (GND)   ]
+
+
+  +---------------------------------------------------------------------+
+  |             Adafruit BQ25185 Charger with 5V Boost                  |
+  |             (NO 18650 Battery Connected for Weather ML)             |
+  |                                                                     |
+  |  * 5V Boost Output (+) ---+---> Pan Servo Red Wire (+5V)            |
+  |                           +---> Tilt Servo Red Wire (+5V)           |
+  |                           |                                         |
+  |                           +---> [100 kΩ] ---> Pin A3                |
+  |                                                 |                   |
+  |                                              [100 kΩ] + [100 nF]    |
+  |                                                 |                   |
+  |  * GND -------------------┴--------------------> COMMON GROUND (GND)|
+  +---------------------------------------------------------------------+
+  (Note: You can connect the top of the 100k/100k divider either to the
+   BQ25185 `5V` Boost pin [5.0V -> 2.50V at A3] OR the `BAT` pin [4.2V -> 2.10V
+   at A3]. Measuring the `5V` Boost pin directly shows when the 5V rail holds
+   at 5.0V in sun vs. sags under servo load in clouds/shade!)
+
+================================================================================
+2. PIN-BY-PIN SUMMARY TABLE
+================================================================================
+
+Component / Pin            | Connect To (Nano 33 BLE Sense Rev2) | Notes
+---------------------------|-------------------------------------|------------------------------
+Adafruit AS7343 VIN        | 3.3V                                | 3.3V Power ONLY
+Adafruit AS7343 GND        | GND                                 | Common Ground
+Adafruit AS7343 SDA        | A4 (SDA)                            | External I2C (0x39)
+Adafruit AS7343 SCL        | A5 (SCL)                            | External I2C (0x39)
+---------------------------|-------------------------------------|------------------------------
+Adafruit INA260 VCC / VIN  | 3.3V                                | 3.3V Logic & Power
+Adafruit INA260 GND        | GND                                 | Common Ground
+Adafruit INA260 SDA        | A4 (SDA)                            | External I2C (0x40)
+Adafruit INA260 SCL        | A5 (SCL)                            | External I2C (0x40)
+Adafruit INA260 VIN+       | Solar Panel Positive (+)            | High-side current/volt sense
+Adafruit INA260 VIN-       | BQ25185 Solar/DC Input (+)          | Feeds charger input
+---------------------------|-------------------------------------|------------------------------
+BQ25185 5V Boost (+)       | Servo 1 & 2 Red Wires (+5V)         | Do NOT connect to Nano VIN
+BQ25185 5V (or BAT) Pin    | Top of 100k/100k Divider -> Pin A3  | Divides voltage by 2 for A3
+BQ25185 GND                | GND                                 | Common Ground
+---------------------------|-------------------------------------|------------------------------
+MG90S Pan Servo Orange     | Pin D9                              | 3.3V PWM Signal
+MG90S Pan Servo Red        | BQ25185 5V Boost (+)                | Load on solar/boost rail
+MG90S Pan Servo Brown      | GND                                 | Common Ground
+MG90S Tilt Servo Orange    | Pin D10                             | 3.3V PWM Signal
+MG90S Tilt Servo Red       | BQ25185 5V Boost (+)                | Load on solar/boost rail
+MG90S Tilt Servo Brown     | GND                                 | Common Ground
+
+================================================================================
+3. CSV OUTPUT COLUMNS FOR EDGE IMPULSE
+================================================================================
+
+Dataset 1 CSV (`dataset_1_light/<your_custom_name>.csv`):
+  - timestamp          : Elapsed milliseconds (0, 5000, 10000, ...)
+  - apds_r, apds_g, apds_b, apds_clear, apds_lux : Onboard APDS-9960 readings
+  - f1_405nm .. nir_855nm, vis_clear_tl, vis_clear_br : 14 AS7343 channels
+    (Gain-normalized irradiance counts = raw_counts / gain_x, so values are
+     directly comparable across bright sun and dark shade!)
+  - spec_gain_x        : AS7343 gain multiplier used (0.5x to 512x)
+  - spec_sat           : 1 if sensor saturated, 0 otherwise
+  - flicker_hz         : AS7343 Hardware Flicker Detection (0, 100, or 120 Hz)
+
+Dataset 2 CSV (`dataset_2_power/<your_custom_name>.csv`):
+  - timestamp          : Elapsed milliseconds (0, 5000, 10000, ...)
+  - panel_voltage_V    : Solar panel voltage under load from INA260 (V)
+  - panel_current_mA   : Solar panel current into BQ25185 from INA260 (mA)
+  - panel_power_mW     : Solar panel power output from INA260 (mW)
+  - bq_rail_voltage_V  : BQ25185 5V Boost (or BAT) voltage via A3 divider (V)
+  - temp_C             : Panel/ambient temperature from onboard HS3003 (°C)
+  - humidity_pct       : Relative humidity from onboard HS3003 (%)
+================================================================================
+

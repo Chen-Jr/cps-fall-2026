@@ -1,0 +1,480 @@
+================================================================================
+           SOLAR TRACKER SYSTEM - HARDWARE SETUP & PIN CONNECTION GUIDE
+================================================================================
+Target MCU : Arduino Nano 33 BLE Sense (nRF52840, 3.3V Logic)
+Host / SBC : Raspberry Pi 4 (Wireless BLE 5.0 GATT Client)
+Project Dir: SolarTracker / Project 769
+Last Update: November 2026 (wiring re-checked against the power + signal diagrams)
+
+--------------------------------------------------------------------------------
+CRITICAL SAFETY & ELECTRICAL RULES:
+--------------------------------------------------------------------------------
+1. LOGIC LEVEL: The Arduino Nano 33 BLE Sense operates at 3.3V LOGIC ONLY!
+   - NEVER connect 5V logic signals directly to ANY GPIO or Analog pin.
+   - Doing so will permanently destroy the nRF52840 microcontroller.
+
+2. BATTERY ISOLATION:
+   - The 1S 18650 Li-Ion battery connects EXCLUSIVELY to the BQ25185 board 
+     (via its dedicated battery JST connector / BAT and GND pads).
+   - Do NOT tap or connect the raw battery to any other board or actuator.
+   - All system power is managed, protected, and boosted by the BQ25185.
+
+3. 5V BOOST RAIL & MCU POWER (VIN):
+   - The BQ25185 5V Boost output supplies BOTH the MG90S Servos AND the 
+     Arduino Nano 33 BLE `VIN` pin (which accepts 4.5V - 21V).
+   - NEVER connect 5V to the Arduino `+3V3` pin! (That pin bypasses the regulator).
+
+4. BUFFER CAPACITORS (Essential for Nano 33 BLE Stability):
+   - Fit a 1000 uF low-ESR electrolytic (10V or 16V) PLUS a 22 uF capacitor directly
+     across the 5V boost rail (5V to GND), close to the servo connectors / Nano VIN.
+   - PURPOSE: When the MG90S servos start moving, they draw instantaneous inrush 
+     surges (500-800 mA). Without these capacitors, the 5V rail dips below the 
+     Nano's 4.5V minimum VIN threshold, causing microcontroller brownout resets. 
+     The capacitors guarantee the Nano 33 BLE operates continuously and stably.
+   - 1000 uF holds a 0.5 V droop for ~0.56 ms at a 0.9 A deficit (~1.7 ms at 0.3 A);
+     the 22 uF handles the fast edges.
+
+5. COMMON GROUND:
+   - ALL system components (Arduino, BQ25185, Servos, Sensors, RTC) MUST share
+     a single, solid common GROUND (GND).
+
+================================================================================
+1. SYSTEM BLOCK DIAGRAM
+================================================================================
+
+      [ Solar Panel ]
+             |
+             v
+   [ INA260 Power Monitor ] (Monitors Solar Panel Volts, Amps, Power via I2C)
+             |
+             v
+   +------------------------------------------------------------------+
+   |             Adafruit BQ25185 Charger & 5V Boost Board            |
+   |                                                                  |
+   |   [ JST Battery Port ] <=========> [ 1S 18650 Li-Ion Battery ]    |
+   |   (Battery ONLY connects here!)                                  |
+   |                                                                  |
+   |   [ BAT Pin ] -------> [ 100k/100k Divider + 100nF ] ---> [A3]   |
+   |                         (Battery monitor to Arduino)             |
+   |                                                                  |
+   |   [ 5V Boost Output ]                                            |
+   +----------+-------------------------------------------------------+
+              |
+              | 5V Booster Rail
+              +-----------------------+-----------------------+
+              |                       |                       |
+              v                       v                       v
+     [ 1000uF + 22uF ]      [ Pan & Tilt Servos ]     [ Arduino Nano 33 BLE ]
+     (Buffers voltage;       (MG90S 5V Power;          (Connected to VIN pin;
+      prevents Nano brownout) D9/D10 PWM signals)       steps down to 3.3V)
+                                                              |
+                                                              +--> [ 3.3V Out ]
+                                                              |    (Powers I2C bus)
+                                                              |
+                                                              +--> [ BLE 5.0 ]
+                                                                   (Wireless to
+                                                                    Raspberry Pi 4)
+
+================================================================================
+2. MASTER MCU PIN CONNECTION TABLE
+================================================================================
+
+Arduino Pin | Connected Device             | Signal / Function             | Level / Notes
+------------|------------------------------|-------------------------------|----------------------------------------
+VIN         | BQ25185 5V Boost Output      | Board Main Power Input        | 5.0V (Accepts 4.5V - 21V; regulated)
+3.3V        | All Sensors & External I2C   | Regulated 3.3V Power Output   | Supplies I2C sensors & RTC breakout
+GND         | Power Ground Bus             | Common System Ground          | Shared by all components
+D2          | DS3231 RTC (if fitted)       | INT / SQW (Alarm Wakeup Pin)  | 3.3V (Active LOW, pull-up)
+D4          | DS1302 RTC (alt 3-wire RTC)  | CE / RST (Chip Enable)        | 3.3V Logic
+D5          | DS1302 RTC (alt 3-wire RTC)  | IO / DAT (Bidirectional Data) | 3.3V Logic
+D6          | DS1302 RTC (alt 3-wire RTC)  | SCLK / CLK (Serial Clock)     | 3.3V Logic
+D7          | (TPS22918 ON pin - NOT USED) | Reserved, leave as INPUT      | Firmware never drives it (see section 6)
+D9          | MG90S Pan Servo (Azimuth)    | PWM Control (0-180 deg)       | 3.3V PWM Signal
+D10         | MG90S Tilt Servo (Elevation) | PWM Control (0-180 deg)       | 3.3V PWM Signal
+A0          | Optional Photodiode (East)   | Analog Voltage (Optical Trim) | 0 - 3.3V Analog Input
+A1          | Optional Photodiode (West)   | Analog Voltage (Optical Trim) | 0 - 3.3V Analog Input
+A2          | Optional Photodiode (Top)    | Analog Voltage (Optical Trim) | 0 - 3.3V Analog Input
+A3          | BQ25185 BAT Pin via Divider  | Battery Voltage Monitor       | Max 2.1V (2:1 divider ratio)
+A4          | External I2C Devices         | SDA (Data Line)               | 3.3V (Hardware I2C Wire)
+A5          | External I2C Devices         | SCL (Clock Line)              | 3.3V (Hardware I2C Wire)
+
+================================================================================
+3. DETAILED SUBSYSTEM WIRING
+================================================================================
+
+--------------------------------------------------------------------------------
+A. POWER ARCHITECTURE: BQ25185, 18650 BATTERY & NANO 33 BLE
+--------------------------------------------------------------------------------
+1. Battery Connection (Dedicated Isolation):
+   - The 1S 18650 Li-Ion cell connects ONLY to the BQ25185 battery terminal 
+     (JST-PH 2-pin connector or the BAT+ / BAT- solder pads).
+   - NEVER tap power directly from the battery to power the Arduino or servos.
+   - The BQ25185 safely manages charging, over-discharge, and boost conversion.
+
+2. 5V Boost Rail & Arduino Nano 33 BLE `VIN`:
+   - BQ25185 5V Output (+)    ---> Arduino Nano 33 BLE `VIN` Pin
+   - BQ25185 GND (-)          ---> Arduino Nano 33 BLE `GND` Pin
+   * The Nano 33 BLE onboard step-down converter (MPM3610) steps this 5V down
+     to clean 3.3V for the nRF52840 processor and sensor bus.
+
+3. Buffer Capacitors (Nano Stability Guard):
+   - Place a 1000 uF electrolytic (rated 10V or 16V) and a 22 uF capacitor in
+     parallel directly across the 5V Boost Rail (5V to GND).
+   - Placement: As close as possible to the servo power branch and Arduino VIN.
+   - Polarity: 
+     * Positive lead (longer leg) ---> +5V Rail
+     * Negative lead (stripe / shorter leg) ---> Common GND
+   - Function: Absorbs servo startup spikes so the 5V rail never drops below
+     the Nano's 4.5V VIN threshold, preventing brownouts.
+
+4. Battery Voltage Telemetry (Analog Pin A3):
+   Because 4.2V max battery voltage exceeds the 3.3V ADC limit, read through a 2:1 divider:
+
+        BQ25185 [BAT Pin] 
+              |
+            [100 kΩ Resistor]
+              |
+              +-----------------------> Arduino Pin A3
+              |
+            [100 kΩ Resistor]
+              |
+              +----[~100 nF Cap]------+ (Parallel smoothing cap to GND)
+              |                       |
+             GND                     GND
+
+   - Formula: V_battery = V_pinA3 * 2.0
+   - At 4.20V battery: Pin A3 sees 2.10V (safely below 3.3V reference).
+
+--------------------------------------------------------------------------------
+B. ACTUATORS: PAN & TILT MG90S MICRO SERVOS
+--------------------------------------------------------------------------------
+- Pan Servo  : Base rotation (0-180 deg servo + 1:2 gearbox -> 0-360 deg panel yaw).
+               MECHANICAL ZERO: with the servo at 0 deg the panel must point NORTH
+               (servo 90 deg = South, servo 180 deg = North again). The hard-stop seam
+               therefore sits where the sun never goes (northern hemisphere).
+               Southern hemisphere: mount it pointing SOUTH at 0 deg and set
+               Config::Kin::YAW_SERVO0_PANEL_DEG = 180.
+- Tilt Servo : Panel elevation (0-180 deg servo + 1:1 gear): 0 deg = vertical (normal at horizon),
+               90 deg = flat skyward (zenith), 180 deg = flipped vertical (used by Branch B).
+- End Stops  : Pan = 0.0-180.0 deg (0-360 deg panel yaw), Tilt = 0.0-180.0 deg (544-2400 us PWM).
+               Soft margins: 85 deg zenith keyhole cap, 10 deg yaw seam margin, 3 deg elev margin;
+               compass homing sweep uses 15.0-165.0 deg to stay clear of both physical stops.
+- Motion & Hold (Phase 9b):
+               * Moves run strictly 1-by-1 (Servo 1 Pan D9 first -> Servo 2 Tilt D10 second) so both
+                 servos never draw simultaneous acceleration inrush current on the 5V boost rail.
+               * Once stationary, `HOLD_BOTH_AFTER_MOVE = true` (and `AUTO_DETACH_ENABLED = false`)
+                 re-attaches both servos so active holding torque resists panel weight and wind.
+               * Whenever detached (sleep / compass sweep / boot), both PWM pins are explicitly
+                 clamped `OUTPUT` + `LOW` (0 V) to eliminate backfeed into the 5V rail & EMI pickup.
+
+Wiring Connections:
+  [ Pan Servo (MG90S - Azimuth / Horizontal) ]
+  - Brown / Black Wire (GND)    ---> Common Ground (GND)
+  - Red Wire (+5V Power)        ---> BQ25185 5V Boost Rail
+  - Orange / Yellow Wire (PWM)  ---> Arduino Nano 33 BLE Pin D9
+
+  [ Tilt Servo (MG90S - Elevation / Vertical) ]
+  - Brown / Black Wire (GND)    ---> Common Ground (GND)
+  - Red Wire (+5V Power)        ---> BQ25185 5V Boost Rail
+  - Orange / Yellow Wire (PWM)  ---> Arduino Nano 33 BLE Pin D10
+
+--------------------------------------------------------------------------------
+C. EXTERNAL I2C BUS SENSORS (Main Wire Bus: Pins A4 & A5)
+--------------------------------------------------------------------------------
+All external I2C breakout boards run on 3.3V logic and power:
+
+1. Adafruit INA260 Precision Power Monitor (Solar Panel telemetry):
+   - VCC            ---> Arduino 3.3V
+   - GND            ---> Common GND
+   - SCL            ---> Arduino Pin A5
+   - SDA            ---> Arduino Pin A4
+   - INA260 VIN+    ---> Positive terminal of Solar Panel
+   - INA260 VIN-    ---> Input (+) of BQ25185 Solar/DC charger
+   - INA260 VBUS    ---> Tied to VIN+ (to measure panel output voltage)
+   * I2C Address: 0x40 (Default when A0 and A1 are tied to GND)
+
+2. Adafruit AS7343 14-Channel Spectral Sensor:
+   - VIN            ---> Arduino 3.3V
+   - GND            ---> Common GND
+   - SCL            ---> Arduino Pin A5
+   - SDA            ---> Arduino Pin A4
+   * I2C Address: 0x39 (Standard external address)
+
+3. DS3231 Precision RTC (Primary I2C Real-Time Clock):
+   - VCC            ---> Arduino 3.3V
+   - GND            ---> Common GND
+   - SCL            ---> Arduino Pin A5
+   - SDA            ---> Arduino Pin A4
+   - SQW / INT      ---> Arduino Pin D2 (Alarm wake-up trigger, active LOW)
+   * I2C Address: 0x68
+
+--------------------------------------------------------------------------------
+D. ALTERNATIVE RTC OPTION: DS1302 3-WIRE RTC
+--------------------------------------------------------------------------------
+The software automatically detects whether a DS3231 or DS1302 is installed.
+If a DS1302 module is used instead of DS3231:
+   - VCC            ---> Arduino 3.3V
+   - GND            ---> Common GND
+   - CE / RST       ---> Arduino Pin D4
+   - IO / DAT       ---> Arduino Pin D5
+   - SCLK / CLK     ---> Arduino Pin D6
+
+--------------------------------------------------------------------------------
+E. ONBOARD SENSORS (Arduino Nano 33 BLE Sense - Internal Wire1 Bus)
+--------------------------------------------------------------------------------
+These sensors are built directly onto the Arduino Nano 33 BLE Sense board and
+move with the solar panel assembly.
+BOARD REVISION MATTERS (confirm which one you have; the Data Collection work assumes Rev2):
+   Rev1 (ABX00031): LSM9DS1 IMU, HTS221 temp/humidity.
+   Rev2 (ABX00069): BMI270 + BMM150 IMU, HS3003 temp/humidity.
+   * Both Rev1 and Rev2 IMUs are supported in `Config.h` via `#define NANO33BLE_SENSE_REV 2`
+     (default = 2 for Rev2 BMI270_BMM150; set to 1 for Rev1 LSM9DS1).
+1. LSM9DS1 9-DoF IMU (Rev1):
+   - Measures panel pitch, roll, and attitude in real time for closed-loop DLS tracking.
+   - Internal addresses: 0x6B (Accel/Gyro), 0x1E (Magnetometer).
+2. APDS9960 Ambient Light & Color Sensor:
+   - Internal address: 0x39 (On internal Wire1 bus; does NOT conflict with external AS7343).
+3. HTS221 (Rev 1 @ 0x5F) / HS3003 (Rev 2 @ 0x44) Temp & Humidity:
+   - Used for thermal derating protection (tilts panel away when temp >= 35°C).
+
+--------------------------------------------------------------------------------
+F. HOST INTERFACE (Raspberry Pi Gateway, PC Web View & USB Console)
+--------------------------------------------------------------------------------
+1. Wireless BLE GATT Server:
+   - The Arduino advertises as a BLE peripheral named "SolarTracker-MCU".
+   - Service UUID: 19B10000-E8F2-537E-4F6C-D104768A1214
+     * Telemetry (Notify, 79 B Rev 3): 19B10001-E8F2-537E-4F6C-D104768A1214
+     * Control   (Write,  0x01-0x09) : 19B10002-E8F2-537E-4F6C-D104768A1214
+     * TimeSync  (Write,  7 B RTC)   : 19B10003-E8F2-537E-4F6C-D104768A1214
+     * Spectrum  (Notify, 32 B Rev 2): 19B10004-E8F2-537E-4F6C-D104768A1214
+   - Raspberry Pi Gateway: Run `python3 main.py` in `Pi camera/` (auto-selects open port).
+   - PC-Side Web View: Run `Web view\start_webview.bat` (or `python "Web view\pc_server.py"`),
+     which auto-finds an open localhost port, connects to the Pi over WebRTC + WebSocket,
+     displays live camera + Bar/Box Plot/Histogram/Time Series/14-Ch Spectrum charts,
+     and saves CSV/JSON/PNG files locally into `Web view\saved_data\`.
+2. USB Serial Console:
+   - Baud Rate: 115200 baud (via micro-USB connector, non-blocking command parser).
+   - Commands: `home` (safe 2.5 deg tilt probe + compass homing), `demo on` / `demo off`
+     (Phase 11 fixed-path test), `flash_reset` (erase rotating flash slots).
+   - Safe to plug into PC/Pi while 5V is powering VIN.
+
+================================================================================
+4. PRE-POWER CHECKLIST
+================================================================================
+[ ] Battery Connection: Ensure 1S 18650 battery connects ONLY to the BQ25185 JST port.
+[ ] Common Ground: Verify continuity between all GND pins (Arduino, BQ25185, servos, sensors).
+[ ] Power to VIN: Verify BQ25185 5V Boost output connects to Arduino `VIN` (NEVER `+3V3`).
+[ ] Buffer Capacitors: Verify the 1000 uF electrolytic (+22 uF) is across 5V and GND with 
+    correct polarity (negative stripe to GND).
+[ ] Servo 5V: Servo red wires go straight to the 5V rail (the TPS22918 is NOT used; if its
+    board is fitted, jumper JP1 must be closed and D7 must stay unconnected / input).
+[ ] Voltage Divider on Pin A3: Verify voltage at pin A3 measures <= 2.1V at full battery (4.2V).
+[ ] External I2C Pull-Ups: Confirm all breakout boards (AS7343, INA260, DS3231) run at 3.3V.
+================================================================================
+
+================================================================================
+5. STEP-AND-HOLD LOW POWER (Phase 9) - EXTRA WIRING
+================================================================================
+Step-and-hold is OFF by default. Enable it with BLE command 0x07 (payload 1), or set
+Config::Features::ENABLE_STEP_HOLD = true. It sleeps the MCU between panel moves.
+
+[ ] DS3231 SQW/INT -> Arduino D2 (alarm wake-up). The pin is open-drain, active LOW; the
+    firmware enables the Nano's internal pull-up. Without this wire (or with a DS1302) the
+    MCU still wakes on its own millis() timer, just without the RTC alarm backup.
+[ ] Servo power gate: NOT USED for now (see section 6). Config::Pins::SERVO_POWER_EN_PIN
+    stays 255 and the firmware never touches D7.
+[ ] While a USB serial terminal is open the board never sleeps (bench convenience,
+    Config::StepHold::STAY_AWAKE_WHILE_USB). Unplug USB or close the terminal to test sleep.
+================================================================================
+
+================================================================================
+6. TPS22918 LOAD SWITCH (ON YOUR DIAGRAM) - IGNORED FOR NOW, NOTHING IN THE PROGRAM
+================================================================================
+The TPS22918 (SOT-23-6 adapter) is a power-saving extra that is NOT used for now. The
+firmware has no code for it: Config::Pins::SERVO_POWER_EN_PIN = 255 and D7 is never
+configured or driven.
+
+Wire the tracker as if it were not there:
+   * Servo red wires -> the 5V rail, either directly or through the closed JP1 jumper
+     (JP1 bypasses the switch: 5V rail -> "switched 5V").
+   * D7: leave unconnected / INPUT. NEVER drive D7 LOW while JP1 is closed. With QOD tied
+     to VOUT, the switch's output-discharge (~200 ohm) would load the rail by ~20 mA.
+
+If it is used later (not now), the diagram's design is:
+   1 VIN <- 5V rail, 2 GND, 6 VOUT -> servo red wires, 5 QOD -> VOUT (discharge on),
+   4 CT -> 1 nF to GND (slew rate), 3 ON <- D7 with a 100k PULL-UP to 3V3 (servos on by
+   default; D7 LOW = servos off).
+   !! The two diagrams disagree: the power diagram shows 100k from 3V3 to ON (pull-up,
+   !! "servos on by default"), the signal diagram labels it "100k to GND" (pull-down =
+   !! servos OFF by default). Pick one before building it. Pull-up matches the text.
+
+================================================================================
+7. WIRING SUMMARY FROM THE DIAGRAMS (checked)
+================================================================================
+Power:   Solar panel (5V, 2.5W) + -> INA260 VIN+ ; INA260 VIN- -> BQ25185 VIN ;
+         INA260 VBUS tied to VIN+ ; panel - and BQ25185 GND to the common ground.
+         18650 (NCR GA/B) -> BQ25185 BAT+/BAT- (battery connects ONLY here).
+         BQ25185 5V -> 5V rail -> [1000 uF + 22 uF to GND], Nano VIN, servo red wires.
+Signal:  BQ25185 BAT pad -> 100k -> A3 -> 100k -> GND, with 100 nF from A3 to GND.
+         D9 = pan servo signal, D10 = tilt servo signal, D2 = DS3231 SQW.
+         A4 (SDA) / A5 (SCL) shared by INA260 (0x40), AS7343 (0x39), DS3231 (0x68).
+         INA260, AS7343 and DS3231 VCC all from the Nano 3V3 pin.
+Servo order (Phase 9b, implemented): Servo 1 = Pan/Yaw (D9) always initiates and completes
+         its move first; Servo 2 = Tilt (D10) only starts after Servo 1 finishes.
+================================================================================
+
+================================================================================
+8. SENSOR FILTER SYSTEM (Filters.h / Filters.cpp) - MATH, TUNING & WHERE TO EDIT
+================================================================================
+DATA FLOW ARCHITECTURE:
+   [Raw Sensor Readings]  ---> Stored in `g_telemetry` (optics, thermal, power, battery, spectral)
+                          ---> Fed directly into Edge Impulse ML Model (matches raw training CSVs)
+                          ---> Also passed into `LayeredComplementaryFilter` bank
+   [Filtered Sensor Data] ---> Stored in `g_telemetry.filtered` (`FilteredSensorData`)
+                          ---> Sent over BLE to Raspberry Pi (Pi 4 / Pi 5 / Pi Zero 2W)
+   [Pre-Sleep Persistence]---> Both Raw and Filtered structs are saved in `PositionGuard`
+                               before every sleep (`SH_SETTLE` / `tryEnterSleep`), and filter
+                               states stay in RAM so outputs NEVER reset to 0 after sleep.
+                               (Note: AS7343 `flickerHz` is discrete 0/100/120 Hz and is NOT filtered.)
+
+--------------------------------------------------------------------------------
+A. FILTER ARCHITECTURE & MATH (`Filters.h` / `Filters.cpp`)
+--------------------------------------------------------------------------------
+Each filtered sensor channel passes through a 2-layer `LayeredComplementaryFilter`:
+
+1. Layer 1A - Exponential Moving Average (`EMAFilter`):
+   Infinite-impulse-response (IIR) low-pass filter that suppresses random Gaussian noise:
+      y_ema[k] = alpha * x[k] + (1 - alpha) * y_ema[k - 1]
+   * On the very first sample (or when `.seed(value)` is called), `y_ema[0] = x[0]` so it
+     never ramps up from 0.
+
+2. Layer 1B - Finite Impulse Response Moving Average (`FIRFilter`, `FIR_SIZE = 5`):
+   Sliding window average over the last M = 5 readings:
+      y_fir[k] = (1 / M) * sum_{i=0..M-1}( x[k - i] )   where M = min(count, 5)
+   * Completely converges to a new steady value in exactly 5 reads.
+
+3. Layer 2 - Complementary Fusion (`LayeredComplementaryFilter`):
+   Combines the smooth EMA output (95.45%, 2-sigma weight) with the responsive 5-tap FIR
+   window average (4.55%):
+      y_out[k] = 0.9545 * y_ema[k] + 0.0455 * y_fir[k]
+
+--------------------------------------------------------------------------------
+B. HOW TO CALCULATE `alpha` FROM SAMPLE RATE & WAKE SETTLE TIME
+--------------------------------------------------------------------------------
+1. Standard EMA Equivalent Window Formula:
+   To match an EMA filter to an N-sample moving window:
+      alpha = 2 / (N + 1)      <--->      N = (2 / alpha) - 1
+
+2. Step-Response Settling Formula (After K Reads):
+   After K new samples following a step change, an EMA reaches:
+      Settled_% = 1 - (1 - alpha)^K
+   * For K = N reads with alpha = 2 / (N + 1), the EMA reaches ~86.5% to 90%+ settled,
+     while rejecting high-frequency spikes.
+   * Rule of thumb:
+     - `alpha` TOO HIGH (> 0.50): fast, but sensor noise passes through.
+     - `alpha` TOO LOW  (< 0.08): very smooth, but takes ~25-30 reads to settle (too slow
+       for a short sleep/wake window).
+
+3. Matching `alpha` to `WAKE_SETTLE_MS = 10000` (10 seconds awake during 15-min check):
+   During a 10-second wake window (`T_wake = 10 s`), a sensor running at sample rate `f_s`
+   produces `K = f_s * T_wake` readings:
+
+   Sensor / Channel          | Poll Interval | Sample Rate (f_s) | Reads in 10s (K) | Chosen N | Formula 2/(N+1) | Configured `alpha`
+   --------------------------|---------------|-------------------|------------------|----------|-----------------|-------------------
+   APDS-9960 (Lux, R,G,B,C)  | 200 ms        | 5.0 Hz            | 50 reads         | N ~ 12   | 2 / (12 + 1)    | 0.15f
+   INA260 (V, mA, mW)        | 1000 ms       | 1.0 Hz            | 10 reads         | N = 7    | 2 / (7 + 1)     | 0.25f
+   Battery Voltage (Pin A3)  | 1000 ms       | 1.0 Hz            | 10 reads         | N = 7    | 2 / (7 + 1)     | 0.25f
+   HS3003 (Temp & Humidity)  | 2000 ms       | 0.5 Hz            |  5 reads         | N = 5    | 2 / (5 + 1)     | 0.33f
+   AS7343 (14 Spectral Ch.)  | 2000 ms       | 0.5 Hz            |  5 reads         | N = 5    | 2 / (5 + 1)     | 0.33f
+   AS7343 Flicker Hz         | 2000 ms       | 0.5 Hz            |  5 reads         | --       | Unfiltered      | Raw (0/100/120 Hz)
+
+   * Special note on AS7343 Auto-Gain: Whenever the AS7343 changes its gain multiplier
+     (`gainIndex`), `taskReadSpectral()` automatically calls `g_filtSpec[i].seed(rawCh)`
+     so the filter immediately adapts to the new gain scale without blending old/new gains.
+
+--------------------------------------------------------------------------------
+C. WHERE TO CHANGE FILTER SETTINGS IF NEEDED
+--------------------------------------------------------------------------------
+1. To change the FIR moving-average window size (default `5` reads):
+   -> File: `SolarTracker/Filters.h` (line 22)
+      `#define FIR_SIZE 5`
+
+2. To change the EMA vs. FIR fusion weights (default `0.9545f` / `0.0455f`):
+   -> File: `SolarTracker/Filters.cpp` (inside `LayeredComplementaryFilter::process()`, line 80)
+      `last_output = (0.9545f * last_ema) + (0.0455f * last_fir);`
+
+3. To change `alpha` for any specific sensor (Temp, Lux, INA260 Power, Battery, AS7343):
+   -> File: `SolarTracker/SolarTracker.ino` (lines 76-94, under `SENSOR FILTER BANK`):
+      `static LayeredComplementaryFilter g_filtTemp(0.33f);`
+      `static LayeredComplementaryFilter g_filtLux(0.15f);`
+      `static LayeredComplementaryFilter g_filtPanelV(0.25f);`  (etc.)
+
+4. To change the 15-minute wake sensor settling time (default `10000` ms = 10 s):
+   -> File: `SolarTracker/Config.h` (inside `namespace StepHold`, line 236):
+      `constexpr uint32_t WAKE_SETTLE_MS = 10000;`
+
+5. To change sensor polling rates (which determine how many reads happen per second):
+   -> File: `SolarTracker/Config.h` (inside `namespace Intervals`, lines 298-308):
+      `LIGHT_UPDATE_MS = 200` (5 Hz), `POWER_UPDATE_MS = 1000` (1 Hz),
+      `TEMP_UPDATE_MS = 2000` (0.5 Hz), `SPECTRAL_UPDATE_MS = 2000` (0.5 Hz).
+
+================================================================================
+9. EDGE IMPULSE ML CLASSIFIER (p769 v1.0.2 — 28 RAW INPUTS -> 5 OUTPUTS)
+================================================================================
+Library Zip : `SolarTracker/ei-p769-arduino-1.0.2-impulse-#1.zip` (`p769_inferencing`)
+Driver Files: `SolarTracker/MLModule.h` and `SolarTracker/MLModule.cpp`
+
+1. Input Pipeline (28 Raw Features -> `run_classifier`):
+   - [0..4]   Onboard APDS-9960 : `apds_r`, `apds_g`, `apds_b`, `apds_clear`, `apds_lux`
+   - [5..18]  External AS7343   : 14 spectral channels normalized by `spec_gain_x`
+                                  (`f1_405nm`..`nir_855nm`, `vis_clear_tl`, `vis_clear_br`)
+   - [19..21] AS7343 Metadata   : `spec_gain_x`, `spec_sat`, `flicker_hz`
+   - [22..24] External INA260   : `panel_voltage_V`, `panel_current_mA`, `panel_power_mW`
+   - [25]     Pin A3 Divider    : `bq_rail_voltage_V` (battery / rail voltage)
+   - [26..27] Onboard HS3003    : `temp_C`, `humidity_pct`
+
+2. 5 Output Classes (`telemetry.ml.scores[0..4]` and `telemetry.ml.predictedClass`):
+   - `0`: `Artificial light` (`ML_CLASS_ARTIFICIAL_LIGHT`)
+   - `1`: `Indoor`           (`ML_CLASS_INDOOR`)
+   - `2`: `No light`         (`ML_CLASS_NO_LIGHT`)
+   - `3`: `Overcast`         (`ML_CLASS_OVERCAST` — Low-light outdoor environment)
+   - `4`: `Sun`              (`ML_CLASS_SUN`      — Normal sunlight outdoor environment)
+
+3. How `Overcast` vs `Sun` Controls Power Saving & Tracking (`Config::ML::ENABLE_ML_POWER_POLICY`):
+   - `Sun` (`isSunCondition = true`):
+     * Engages normal active tracking with tight deadband (`2.0 deg` yaw / `1.0 deg` tilt)
+       and `95%` Step-and-Hold efficiency floor (`MAX_HOLD_SEC = 2 hours`).
+   - `Overcast` / Low-Light (`isPowerSaveCondition = true`):
+     * Automatically widens kinematics deadband (`2.0x` scale -> `4.0 deg` yaw / `2.0 deg` tilt)
+       in `TrackingController.cpp` so servos do not waste battery hunting under clouds.
+     * In `StepHold.cpp`, switches to the power-saving hold schedule (`90%` floor, up to `3.3 hours`
+       hold) and triggers an immediate replan on 15-minute wake checks when sky transitions
+       from `Overcast` -> `Sun`.
+
+4. BLE Data Transfer to Raspberry Pi & PC Web Interface:
+   - `BLETelemetryPacket` (Rev 3, 79 bytes `<I9fBI3fBB5f` in `BLEComm.h`) transmits:
+     * Filtered sensor readings (`panelTempC`, `ambientLux`, `batteryVoltage`, `INA260 V/I/P`)
+     * `mlPredictedClass` (1 byte) + `mlScores[5]` (5 floats = 20 bytes)
+   - Unpacked automatically in `Pi camera/solar_tracker/protocol.py`, logged to
+     `logs/telemetry.csv`, and streamed to the PC Web View (`Web view/`) via WebRTC & WebSocket.
+
+================================================================================
+10. REQUIRED ARDUINO LIBRARIES, AUTO-DST & MAINTENANCE PARK
+================================================================================
+1. Installed Arduino Libraries Required (in `Documents\Arduino\libraries`):
+   - `Servo` (1.3.0) — directly included in `ServoController.h`
+   - `ArduinoBLE` (2.1.1)
+   - `Arduino_BMI270_BMM150` (1.2.4, Rev 2 IMU) or `Arduino_LSM9DS1` (Rev 1 IMU)
+   - `Arduino_APDS9960` (1.0.4), `Arduino_HS300x` (1.0.1)
+   - `Adafruit_AS7343` (1.1.0) + `Adafruit_BusIO` (1.17.4)
+   - `p769_inferencing` (1.0.2, Edge Impulse ML library)
+
+2. Automatic Daylight Saving Time (`Config::Location::ENABLE_AUTO_DST = true`):
+   - Base timezone is `UTC-5.0` (EST). `SunTracker.cpp` automatically adds `+1.0 h` (EDT, `UTC-4.0`)
+     between the 2nd Sunday of March (02:00) and the 1st Sunday of November (02:00).
+
+3. Maintenance Park Hold (`TrackingController::setParkOverride`):
+   - Triggered from the PC Web View via the **`Maintenance Park`** button (with confirmation dialog).
+   - Latches `PARKED_NIGHT` even during daytime and pauses tracking/StepHold until the user
+     explicitly clicks **`Resume Tracking`** (or switches to another active mode).
+================================================================================

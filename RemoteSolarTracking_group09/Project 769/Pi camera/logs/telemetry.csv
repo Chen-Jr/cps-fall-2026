@@ -1,0 +1,1 @@
+received_at,timestamp_ms,mode_id,mode_name,pan_deg,tilt_deg,sun_azimuth_deg,sun_elevation_deg,imu_pitch_deg,imu_roll_deg,panel_temp_c,ambient_lux,battery_v,panel_v,panel_ma,panel_mw,is_charging,is_power_valid,is_spectral_valid,is_ml_valid,ml_class_id,ml_class_name,ml_confidence,ml_artificial_light,ml_indoor,ml_no_light,ml_overcast,ml_sun,error_flags,error_messages
