@@ -1,0 +1,10 @@
+{
+  "name": "INA219 (battery monitor)",
+  "author": "Smart Plant Care project",
+  "pins": ["VCC", "GND", "SCL", "SDA", "PUMP"],
+  "controls": [
+    { "id": "busVoltage", "label": "Battery voltage (V)", "type": "range", "min": 2.8, "max": 4.2, "step": 0.01 },
+    { "id": "idleCurrent", "label": "Board current (mA)", "type": "range", "min": 0, "max": 300, "step": 1 },
+    { "id": "pumpCurrent", "label": "Extra current while pumping (mA)", "type": "range", "min": 0, "max": 1000, "step": 10 }
+  ]
+}

@@ -1,0 +1,5 @@
+t_s,event,reservoir_ml,moisture_pct
+1806.982,pump_on,560.0,8.8
+1808.982,pump_off,520.0,8.8
+1869.014,pump_on,520.0,10.7
+1871.014,pump_off,480.0,10.8

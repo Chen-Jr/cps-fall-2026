@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "author": "Smart Plant Care project",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -96,
+      "left": 240,
+      "attrs": {
+        "temperature": "21.5",
+        "humidity": "48"
+      }
+    },
+    {
+      "type": "chip-bh1750",
+      "id": "light",
+      "top": 38,
+      "left": 230,
+      "attrs": {}
+    },
+    {
+      "type": "chip-soil",
+      "id": "soil",
+      "top": -86,
+      "left": -290,
+      "attrs": {
+        "startMoisture": "40"
+      }
+    },
+    {
+      "type": "chip-ina219",
+      "id": "ina",
+      "top": 10,
+      "left": -290,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "float",
+      "top": 100,
+      "left": -270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledPump",
+      "top": 150,
+      "left": -150,
+      "attrs": {
+        "color": "blue",
+        "label": "Water pump"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledPeri",
+      "top": 150,
+      "left": -110,
+      "attrs": {
+        "color": "yellow",
+        "label": "Nutrient pump"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledLight",
+      "top": 150,
+      "left": -70,
+      "attrs": {
+        "color": "white",
+        "label": "Grow light"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 235,
+      "left": -165,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 235,
+      "left": -125,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 235,
+      "left": -85,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "reset",
+      "top": 300,
+      "left": -150,
+      "attrs": {
+        "color": "red",
+        "label": "Reset"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "light:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "light:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "light:SCL",
+      "esp:22",
+      "green",
+      []
+    ],
+    [
+      "light:SDA",
+      "esp:21",
+      "blue",
+      []
+    ],
+    [
+      "soil:SIG",
+      "esp:34",
+      "orange",
+      []
+    ],
+    [
+      "soil:PUMP",
+      "esp:26",
+      "violet",
+      []
+    ],
+    [
+      "soil:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "soil:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "float:2",
+      "esp:27",
+      "gold",
+      []
+    ],
+    [
+      "float:1",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ledPump:A",
+      "esp:26",
+      "violet",
+      []
+    ],
+    [
+      "ledPump:C",
+      "r1:1",
+      "black",
+      []
+    ],
+    [
+      "r1:2",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ledPeri:A",
+      "esp:32",
+      "gold",
+      []
+    ],
+    [
+      "ledPeri:C",
+      "r2:1",
+      "black",
+      []
+    ],
+    [
+      "r2:2",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ledLight:A",
+      "esp:13",
+      "white",
+      []
+    ],
+    [
+      "ledLight:C",
+      "r3:1",
+      "black",
+      []
+    ],
+    [
+      "r3:2",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "reset:1.l",
+      "esp:EN",
+      "red",
+      []
+    ],
+    [
+      "reset:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ina:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ina:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ina:SCL",
+      "esp:22",
+      "green",
+      []
+    ],
+    [
+      "ina:SDA",
+      "esp:21",
+      "blue",
+      []
+    ],
+    [
+      "ina:PUMP",
+      "esp:26",
+      "violet",
+      []
+    ],
+    [
+      "dht:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "dht:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "dht:SDA",
+      "esp:14",
+      "orange",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

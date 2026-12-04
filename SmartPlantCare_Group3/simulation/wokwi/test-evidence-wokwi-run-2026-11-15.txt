@@ -1,0 +1,94 @@
+Wokwi run of firmware v0.4.1, Sun Nov 15, 2026, about 01:10 Toronto time
+Run in wokwi.com (anonymous during the run; the project was saved afterwards at
+https://wokwi.com/projects/480734985006580737, which still holds firmware v0.4.1) from the files in PlantCare-Wokwi/, sketch.ino identical
+in code to PlantCare.ino v0.4.1 (comments stripped for upload; token-for-token check passed).
+Soil chip settings for this run: startMoisture 45, dryingRate 20 %/min (fast, to reach watering in
+about 2 simulated minutes). Simulator mode: 20 s wakes, 3 s pulses, 5 s soak, 2 mL/s, 36 mL daily cap,
+60 s lockout (SIMULATION = 1 settings in the firmware).
+
+Fix made during the run: soil.chip.c wrote its output assuming a 3.3 V ADC full scale, but Wokwi's
+ESP32 ADC maps 0-5.0 V to 0-4095 (2.418 V read as raw 1980). The firmware therefore saw about 66 % of
+the intended raw value and the soil never looked dry. soil.chip.c now scales to 5.0 V; after the fix
+the chip's 45 % start read as 44.4 %.
+
+Serial monitor (after the fix), verbatim:
+
+[BOOT] #1 fw 0.4.1 reset=power_on water_pump=OFF nutrient_pump=OFF
+[BOOT] pumps OFF verified
+[CYCLE] 1
+[SENS] moisture 44.4 (raw 2201)  air 21.5 C 48 %RH  light 800 lx  battery 3.90 V (ina219)  60.0 mA  reservoir OK
+
+assert failed: 0x400fdc4a <cached disabled>:1278 (<cached disabled>)
+Backtrace: ... (22 frames)
+Rebooting...
+rst:0xc (SW_CPU_RESET)
+
+[BOOT] #1 fw 0.4.1 reset=panic water_pump=OFF nutrient_pump=OFF
+[BOOT] pumps OFF verified
+[ALERT] unexpected_reset:panic
+[CYCLE] 1
+[SENS] moisture 41.3 (raw 2256)  air 21.5 C 48 %RH  light 800 lx  battery 3.90 V (ina219)  60.0 mA  reservoir OK
+[MQTT] published to plants/sim-pot-7f3a/ (listened 1506 ms)
+[POWER] awake 8983 ms (measured 8855 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.148 mAh
+[SLEEP] simulated sleep 20 s
+[CYCLE] 2
+[SENS] moisture 31.7 (raw 2430)  air 21.5 C 48 %RH  light 800 lx  battery 3.90 V (ina219)  60.0 mA  reservoir OK
+[CTRL] dry reading 1 of 3 (31.7% < 35.0%)
+[CTRL] not watering yet: waiting for confirmation
+[MQTT] published to plants/sim-pot-7f3a/ (listened 1505 ms)
+[POWER] awake 4232 ms (measured 4104 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.068 mAh
+[SLEEP] simulated sleep 20 s
+[CYCLE] 3
+[SENS] moisture 23.6 (raw 2575)  air 21.5 C 48 %RH  light 800 lx  battery 3.90 V (ina219)  60.0 mA  reservoir OK
+[CTRL] dry reading 2 of 3 (23.6% < 35.0%)
+[CTRL] not watering yet: waiting for confirmation
+[MQTT] published to plants/sim-pot-7f3a/ (listened 1505 ms)
+[POWER] awake 8663 ms (measured 3280 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.055 mAh
+[SLEEP] simulated sleep 20 s
+[CYCLE] 4
+[SENS] moisture 14.1 (raw 2747)  air 21.5 C 48 %RH  light 800 lx  battery 3.90 V (ina219)  60.0 mA  reservoir OK
+[CTRL] dry reading 3 of 3 (14.1% < 35.0%)
+[CTRL] dryness confirmed: watering
+[PUMP] water ON for 3000 ms
+[PUMP] water OFF
+[CTRL] after pulse 1: moisture 23.3%
+[PUMP] water ON for 3000 ms
+[PUMP] water OFF
+[CTRL] after pulse 2: moisture 32.6%
+[PUMP] water ON for 3000 ms
+[PUMP] water OFF
+[CTRL] after pulse 3: moisture 41.9%
+[PUMP] water ON for 3000 ms
+[PUMP] water OFF
+[CTRL] after pulse 4: moisture 51.2%
+[CTRL] watered 4 pulse(s), 24 mL today; lockout 60 s
+[MQTT] published to plants/sim-pot-7f3a/ (listened 1506 ms)
+[POWER] awake 36387 ms (measured 15876 ms, light sleep 20000 ms): avg 321.4 mA, max 410.0 mA, 1.417 mAh
+[SLEEP] simulated sleep 20 s
+[CYCLE] 5
+[SENS] moisture 43.2 (raw 2222)  air 21.5 C 48 %RH  light 800 lx  battery 3.90 V (ina219)  60.0 mA  reservoir OK
+[CTRL] moisture back above threshold, dry count reset
+[MQTT] published to plants/sim-pot-7f3a/ (listened 1505 ms)
+[CYCLE] 6
+[SENS] moisture 35.2 (raw 2367)  ...  reservoir OK
+[CYCLE] 7
+[SENS] moisture 27.2 (raw 2511)  ...  reservoir OK
+[CTRL] dry reading 1 of 3 (27.2% < 35.0%)
+[CYCLE] 8
+[SENS] moisture 19.2 (raw 2655)  ...  reservoir OK
+[CTRL] dry reading 2 of 3 (19.2% < 35.0%)
+(run stopped here; the browser pane was in the background and the simulation slowed to 17-26 % speed)
+
+What it shows:
+- Boot safety: pump pins verified OFF at every boot.
+- All simulated sensors found: INA219 (battery 3.90 V, 60 mA), DHT22 (21.5 C, 48 %RH), BH1750 (800 lx), float switch.
+- Watering only after 3 dry readings in a row; pulse-and-soak (4 pulses), moisture 14 % -> 51 %; 60 s lockout.
+- Power profile: 60 mA idle wake, 410 mA peak with the pump, 1.417 mAh for the watering wake.
+- MQTT publish over Wi-Fi (Wokwi-GUEST -> broker.hivemq.com, plant id sim-pot-7f3a) on every wake.
+- An unplanned panic reset in the first wake (assert in the network stack, Wokwi run only) was
+  caught: the next boot reported reset=panic and raised the unexpected_reset:panic alert, and
+  watering carried on normally, as designed.
+
+Not seen in this run (the run was stopped first): daily_cap_reached (would trigger on the next watering,
+24 + 4 x 6 mL > 36 mL), reservoir_empty, no_rise, low battery. These are covered by the earlier
+simulated firmware tests (23 cases) and are tested on Unit B at Lab 1.

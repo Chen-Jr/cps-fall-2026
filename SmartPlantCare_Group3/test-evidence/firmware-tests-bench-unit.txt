@@ -1,0 +1,54 @@
+Firmware v0.4.2 on the PC test harness, bench-unit build (ALLOW_SIM_BATT 1, DHT11) (Nov 15).
+
+Test 1: reset 10 times with the pump pins left HIGH by the previous run
+  10 resets: pumps forced OFF and verified every time
+Test 2: a pump pin stuck HIGH in hardware blocks all pumping
+  boot fault detected; watering blocked
+Test 3: one dry reading, then wet -> no watering
+  dry 1 of 3 -> wet -> count reset, pump never ran
+Test 4: dry, dry, wet, dry, dry -> still no watering
+  streak restarted after the wet reading; pump never ran
+Test 5: a broken sensor wire mid-streak resets the count
+  invalid reading -> alert and count reset; no watering
+Test 6: three dry readings with an empty reservoir -> alert, no pump
+  reservoir_empty alert; pump never ran
+Test 7: real drying soil -> waters only on the 3rd consecutive dry reading
+  first watering on cycle 7: 3 pulses, ended at 58.8%
+  2 waterings in 40 cycles, each after 3 dry readings in a row, no faults
+Test 8: sensor pulled out of the soil -> no_rise fault stops watering
+  4 pulses, then no_rise fault; further cycles blocked
+Test 9: hysteresis + pulse-and-soak -> pulses separated by the soak, stops at target
+  3 pulses, each 5 s apart or more, stopped at 59.6% (target 55%)
+Test 10: post-watering lockout, then the daily cap
+  watered 4 pulses; lockout blocked the next 2 wakes; then 2 pulses and daily_cap_reached at 36 mL; no more watering
+Test 11: low battery -> alert, no pumping, short sleep in the simulator
+  low_battery alert, pump never ran, slept 60 s
+Test 12: pump time limit -> a 40 s pulse is cut to 30 s with an alert
+  pump ran exactly 30000 ms; pump_time_limit alert sent
+Test 13: no optional sensors fitted -> runs normally, no fault alerts
+  BME280/BH1750/INA219 absent: skipped silently, battery read from the divider
+Test 14: a sensor that was working disappears -> sensor_fault alert
+  sensor_fault:bme280 then sensor_fault:bh1750 raised only after each was seen once
+Test 15: INA219 fitted -> battery voltage from it, wake current profile recorded
+  3.72 V from INA219; last wake 32642 ms (12282 ms measured, 20000 ms light sleep), avg 398 mA, max 410 mA, 1.357 mAh; INA219 off for sleep
+Test 16: critical battery -> no Wi-Fi, no pump, long sleep
+  3.15 V: Wi-Fi never started, pump never ran, slept 120 s; 3.30 V: low_battery path
+Test 17: battery reading impossible (wire off) -> sensor_fault:battery, no false cutoff
+  alert raised; normal schedule kept
+Test 18: MQTT listen window ends 250 ms after the retained config arrives
+  310 ms with a retained config, 1500 ms without one (cap)
+Test 19: DHT11 on GPIO14 (no BME280) -> air temperature and humidity
+  readings decoded within sensor resolution; bad checksum and unplugged DHT -> sensor_fault:dht; never fitted -> silent
+Test 20: moisture sensor gets >= 300 ms after power-on, first sample discarded
+  first read 302 ms after GPIO25 on
+Test 21: water given in a wake whose publish fails is reported on the next good wake
+  24 mL and 12000 ms of pumping carried to the next published wake
+Test 22: offline buffer off by default; when on, readings are kept and sent oldest first
+  off: nothing kept; on: 5 kept and sent on reconnect; full: oldest overwritten, 40 sent per wake
+Test 23: alerts are published as JSON with the pot's timestamp
+  kind=reservoir_empty;ts=1794724013;
+Test 24: bench battery override (ALLOW_SIM_BATT) drives the low-battery path
+  3.30 V override: low_battery, no pumping; 0 = back to the real reading
+Test 25: a brown-out or crash keeps the day's water total and a latched no-rise fault (v0.4.2)
+  restored 24 mL and the no-rise fault after a brown-out; no pumping until cleared; cap held over 6 brown-outs (6 pulses); power-on starts clean
+RESULT: all checks passed

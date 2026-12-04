@@ -1,0 +1,44 @@
+# passwords / logins
+secrets.h
+!simulation/wokwi/secrets.h
+!sim/secrets.h
+!test-harness/secrets.h
+plantcare-secrets.json
+flows_cred.json
+.config.*.json
+.flows*.json.backup
+.env
+*.pem
+*.key
+*.crt
+certs/
+
+# data
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+archive/
+results*/
+!sim/results/
+lab_log.csv
+
+# build stuff
+node_modules/
+server/lib/
+__pycache__/
+*.pyc
+build/
+.arduino/
+*.bin
+*.elf
+*.map
+sim/plantsim
+sim/*.o
+sim/PlantCare_fw.cpp
+
+# editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

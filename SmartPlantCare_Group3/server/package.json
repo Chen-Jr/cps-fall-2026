@@ -1,0 +1,26 @@
+{
+  "name": "plantcare-server",
+  "version": "0.4.5",
+  "description": "Smart Plant Care server: MQTT broker, SQLite logging and dashboard (Node-RED)",
+  "main": "settings.js",
+  "scripts": {
+    "start": "node-red --userDir . --settings settings.js flows.json",
+    "build": "node tools/build-flows.js",
+    "sim": "node sim/pot-sim.js",
+    "sim:history": "node sim/pot-sim.js --backfill 48 --exit",
+    "fresh-start": "node tools/archive-db.js",
+    "analyze": "python tools/analyze.py --db plantcare.db --lab lab_log.csv --out results",
+    "build:cloud": "node tools/build-flows.js --cloud"
+  },
+  "keywords": [],
+  "author": "SEP 769 Group 3",
+  "license": "MIT",
+  "dependencies": {
+    "@flowfuse/node-red-dashboard": "^1.36.0",
+    "mqtt": "^5.16.1",
+    "node-red": "^4.1.17",
+    "node-red-contrib-aedes": "^1.4.0",
+    "node-red-node-sqlite": "^2.0.1"
+  },
+  "private": true
+}

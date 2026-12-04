@@ -1,0 +1,71 @@
+Wokwi run of firmware v0.4.4, Sun Nov 29, 2026, about 20:55 (Toronto time)
+Project: https://wokwi.com/projects/480734985006580737 (the sketch was replaced with v0.4.4 for this run; the saved project was not changed)
+Simulator settings come from the project's own secrets.h: SIMULATION 1, 20 s wakes, plant id sim-pot-7f3a, 3000 ms pulses.
+Serial monitor, copied as shown:
+
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+
+[BOOT] #1 fw 0.4.4 reset=power_on water_pump=OFF nutrient_pump=OFF
+[BOOT] pumps OFF verified
+[BOOT] guard restored after power_on reset: 0 mL today (day -1), no_rise clear, lockout 60 s
+[CYCLE] 1
+[SENS] moisture 44.4 (raw 2201)  air 21.5 C 48 %RH  light 800 lx  battery 3.90 V (ina219)  60.0 mA  reservoir OK
+[NET] Wi-Fi failed; continuing on local logic
+[POWER] awake 10882 ms (measured 10788 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.180 mAh
+[SLEEP] simulated sleep 20 s
+[CYCLE] 2
+[SENS] moisture 34.1 (raw 2386)  air 21.5 C 48 %RH  light 800 lx  battery 3.90 V (ina219)  60.0 mA  reservoir OK
+[CTRL] dry reading 1 of 3 (34.1% < 35.0%)
+[CTRL] not watering yet: waiting for confirmation
+[MQTT] published to plants/sim-pot-7f3a/ (listened 1505 ms)
+[POWER] awake 9019 ms (measured 8892 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.148 mAh
+[SLEEP] simulated sleep 20 s
+[CYCLE] 3
+[SENS] moisture 24.4 (raw 2561)  air 21.5 C 48 %RH  light 800 lx  battery 3.90 V (ina219)  60.0 mA  reservoir OK
+[CTRL] dry reading 2 of 3 (24.4% < 35.0%)
+[CTRL] not watering yet: waiting for confirmation
+[MQTT] published to plants/sim-pot-7f3a/ (listened 1505 ms)
+[POWER] awake 4169 ms (measured 4041 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.067 mAh
+[SLEEP] simulated sleep 20 s
+[CYCLE] 4
+[SENS] moisture 16.4 (raw 2705)  air 21.5 C 48 %RH  light 800 lx  battery 3.90 V (ina219)  60.0 mA  reservoir OK
+[CTRL] dry reading 3 of 3 (16.4% < 35.0%)
+[CTRL] dryness confirmed: watering
+[PUMP] water ON for 3000 ms
+[PUMP] water OFF
+[CTRL] after pulse 1: moisture 25.6%
+[PUMP] water ON for 3000 ms
+[PUMP] water OFF
+[CTRL] after pulse 2: moisture 34.9%
+[PUMP] water ON for 3000 ms
+[PUMP] water OFF
+[CTRL] after pulse 3: moisture 44.2%
+[PUMP] water ON for 3000 ms
+[PUMP] water OFF
+[CTRL] after pulse 4: moisture 53.6%
+[CTRL] watered 4 pulse(s), 24 mL today; lockout 60 s
+[MQTT] published to plants/sim-pot-7f3a/ (listened 1505 ms)
+[POWER] awake 36298 ms (measured 15773 ms, light sleep 20000 ms): avg 323.7 mA, max 410.0 mA, 1.418 mAh
+[SLEEP] simulated sleep 20 s
+
+Chips console (simulated parts):
+chip-bh1750 BH1750 ready at 0x23
+chip-soil soil: start at 45%
+chip-ina219 INA219 ready at 0x40
+chip-soil soil: 17% (pump running), then rising by about 1% per step to 55% (pump running) over the four pulses
+
+Notes:
+- The first wake's Wi-Fi connection timed out in the simulator; the pot kept working on local logic, and every later wake published over MQTT.
+- "day -1" means the clock was not set yet (no internet time on the first wake), as expected in the simulator.
+- The restored guard line on boot is the v0.4.4 change (restore after any restart that is not a deep-sleep wake).
+- Screenshots of this run are in the wokwi-run-2026-11-29 folder next to this file.

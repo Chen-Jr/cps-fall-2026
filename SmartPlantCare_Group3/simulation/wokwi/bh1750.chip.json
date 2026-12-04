@@ -1,0 +1,8 @@
+{
+  "name": "BH1750",
+  "author": "Smart Plant Care project",
+  "pins": ["VCC", "GND", "SCL", "SDA"],
+  "controls": [
+    { "id": "lux", "label": "Light (lux)", "type": "range", "min": 0, "max": 50000, "step": 10 }
+  ]
+}

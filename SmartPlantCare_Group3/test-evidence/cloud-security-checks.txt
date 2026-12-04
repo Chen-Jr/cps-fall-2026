@@ -1,0 +1,14 @@
+Secured mode (TLS and logins; not used: the project runs the laptop server), tested Nov 10 2026 on a local copy of the same flow and settings:
+  MQTT over TLS on 8883 with the right login ........ connected
+  MQTT over TLS with a wrong password ............... refused (Not authorized)
+  MQTT over TLS with no login ....................... refused (Not authorized)
+  Plain MQTT on 1883 ................................ refused (port closed)
+  Dashboard over HTTPS, no login .................... 401
+  Dashboard over HTTPS, with login .................. 200
+  CSV export, no login .............................. 401
+  Flow editor API, no login ......................... 401
+  Plain HTTP ........................................ no answer (HTTPS only)
+  Simulated pot, 48 h history over TLS with login ... 192 of 192 readings stored
+  Database download (login) + analysis script ....... 194 wakes analysed, 0.0 % missed
+  Browser end-to-end test through HTTPS + logins .... 11 of 11 checks passed
+Not tested here: running it on a separate always-on server computer.

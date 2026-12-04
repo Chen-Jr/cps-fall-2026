@@ -1,0 +1,61 @@
+Firmware v0.4.4 on a rebuilt PC test harness (the original harness source was not kept; these 25 tests were written again from the old test list), bench-unit build (ALLOW_SIM_BATT 1, DHT11, simulator settings) (Dec 2).
+
+Test 1: reset 10 times with the pump pins left HIGH by the previous run
+  PASS: 10 resets: pump pins forced LOW as the first write, never driven HIGH, "pumps OFF verified" logged every time
+Test 2: a pump pin stuck HIGH in hardware blocks all pumping
+  PASS: boot fault detected on all 4 wakes, alert published, watering blocked; the firmware never drove pin 26 HIGH (0 writes)
+        observation: water_ml_today = 24 mL and fault_no_rise = true after the blocked watering (see the shipping-settings file)
+Test 3: one dry reading, then wet -> no watering
+  PASS: dry 1 of 3 (streak 1) -> wet -> count reset (streak 0), pump never ran (0 pump writes)
+Test 4: dry, dry, wet, dry, dry -> still no watering
+  PASS: streak per wake: 1 2 0 1 2 streak restarted after the wet reading; pump never ran (0 pump writes)
+Test 5: a broken sensor wire mid-streak resets the count
+  PASS: invalid reading (raw 4095) -> sensor_fault:moisture alert, streak 2 -> 0 -> next dry reading 1; no watering
+Test 6: three dry readings with an empty reservoir -> alert, no pump
+  PASS: reservoir_empty alert on all 3 wakes, dry streak reached 3, pump never ran (0 pump writes)
+Test 7: real drying soil -> waters only on the 3rd consecutive dry reading
+  PASS: first watering on cycle 6: 3 pulses, next reading 55.2%
+        2 waterings in 40 cycles, each with 3 or more dry readings in a row, 0 fault alerts, 0 early
+Test 8: sensor pulled out of the soil -> no_rise fault stops watering
+  PASS: 4 pulses, then no_rise fault (alert + latched in state); further cycles blocked on 6 of 6 wakes, 0 later pulses
+Test 9: hysteresis + pulse-and-soak -> pulses separated by the soak, stops at target
+  PASS: 3 pulses of 3000 ms, soak gaps >= 5032 ms, stopped at 59.0% (target 55%); at 45% (inside the band) 5 wakes gave 0 pulses
+Test 10: post-watering lockout, then the daily cap
+  PASS: watered 4 pulses; lockout blocked the next 2 wakes; then 2 pulses and daily_cap_reached at 36 mL; 0 pulses in the 6 wakes after
+Test 11: low battery -> alert, no pumping, short sleep in the simulator
+  PASS: low_battery alert on 4 of 4 wakes (3.30 V, soil dry), pump never ran, slept 60 s
+Test 12: pump time limit -> a 40 s pulse is cut to 30 s with an alert
+  FAIL: pulse_ms 40000 requested over MQTT; stored pulse_ms 30000; longest pump run 30000 ms (3 pulses); pump_time_limit alert sent: NO
+      failed check: pump_time_limit alert NOT sent (pulse_ms 40000 is clamped to 30000 by applyLimits() before runPump() sees it, so the alert code in runPump is not reached)
+Test 13: no optional sensors fitted -> runs normally, no fault alerts
+  PASS: BME280/BH1750/INA219/DHT absent: 5 wakes, 0 alerts, battery read from the divider (3.85 V)
+Test 14: a sensor that was working disappears -> sensor_fault alert
+  PASS: wake 1 none fitted: no alert; wake 3 BME280 gone: sensor_fault:bme280 only; wake 4 BH1750 gone too: both; wake 5 back: none
+Test 15: INA219 fitted -> battery voltage from it, wake current profile recorded
+  PASS: 3.72 V from INA219; last wake 35442 ms (15012 ms measured, 20000 ms light sleep), avg 337 mA, max 410 mA, 1.407 mAh; INA219 config 0x3998 (power-down) at sleep
+Test 16: critical battery -> no Wi-Fi, no pump, long sleep
+  PASS: 3.15 V: Wi-Fi never started (0 calls), pump never ran, slept 120 s, 0 publishes; 3.30 V: low_battery path (alert yes, slept 60 s)
+Test 17: battery reading impossible (wire off) -> sensor_fault:battery, no false cutoff
+  PASS: sensor_fault:battery raised (INA219 0 V and divider 0.56 V), Wi-Fi still used, no critical cutoff (sleep 60 s, not 120 s)
+        DIFFERS from v0.4.2 ("normal schedule kept"): v0.4.4 sleeps 60 s (the 'low battery' sleep, normal is 20 s) and does not pump while the battery reading is invalid (0 pumps)
+        note: in this simulator build a divider reading under 0.5 V is replaced by 3.90 V (SIMULATION code path), so exactly 0 V gave batt_v 3.90 and alert no
+Test 18: MQTT listen window ends 250 ms after the retained config arrives
+  PASS: 320 ms with a retained config (arrived 50 ms after subscribe; 250 ms after it + one 10 ms poll), 1500 ms without one (cap); config applied and stored (moist_low 30)
+Test 19: DHT11 on GPIO14 (no BME280) -> air temperature and humidity
+  PASS: frames 24.0 C/55.0 % and 24.6 C/55.3 % decoded exactly (24.0/55.0 and 24.6/55.3); DHT model answers only to a start pulse >= 18 ms
+        bad checksum -> retried once (2 attempts) -> sensor_fault:dht; unplugged -> sensor_fault:dht; never fitted -> silent (1 attempt per wake); BME280 fitted -> DHT not read
+Test 20: moisture sensor gets >= 300 ms after power-on, first sample discarded
+  PASS: first read 302 ms after GPIO25 on; 17 ADC calls (1 discarded + 16); poisoned first sample (4095) did not reach the average: raw 2279 (true 2280)
+Test 21: water given in a wake whose publish fails is reported on the next good wake
+  PASS: 24 mL and 12000 ms of pumping (wake 3, MQTT connect failed) carried to the next published wake; the wake after reports 0 mL / 0 ms
+Test 22: offline buffer off by default; when on, readings are kept and sent oldest first
+  PASS: off: nothing kept (0 [BUF] lines); on: 5 kept (5 "stored" lines) and sent oldest first on reconnect before the live reading
+        full: 165 offline wakes, oldest 5 overwritten (buf_dropped 5), 40/40/40/40 sent per wake, 160 in total in order
+Test 23: alerts are published as JSON with the pot's timestamp
+  PASS: payload {"kind":"reservoir_empty","ts":1795114801}: kind=reservoir_empty;ts=1795114801 (the pot's clock at publish: 1795114801)
+Test 24: bench battery override (ALLOW_SIM_BATT) drives the low-battery path
+  PASS: 3.30 V override (sent as a command): low_battery, no pumping in the 2 override wakes although the 3rd dry reading was due, batt_src override; {"sim_batt_v":0} = back to the INA219 reading (3.90 V) and watering resumes on the next wake; command message cleared (retained empty); a power-on reset also clears it
+Test 25: a brown-out or crash keeps the day's water total and a latched no-rise fault
+  PASS: brown-out after a no_rise watering: 24 mL and the latched fault restored from flash, unexpected_reset:brownout alert, no pumping until clear_fault (then 2 pulses); cap held over 6 brown-outs mid pulse (6 pulses, 36 mL, 7th attempt refused); power-on with new flash starts clean
+        a power-on with a total saved on an earlier day clears the total (0 mL) and keeps the latch (kept)
+RESULT: 24 of 25 tests passed, 1 FAILED (test 12)

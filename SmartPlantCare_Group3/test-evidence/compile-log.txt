@@ -1,0 +1,34 @@
+Latest ESP32 compile: v0.4.4 (Nov 29), see the end of this file. v0.4.5 (Dec 2) was compiled for the PC only (test harness and PC simulation), not for the ESP32.
+
+PlantCare.ino v0.4.2 (Nov 15) for esp32:esp32:esp32 (Arduino-ESP32 core 2.0.9):
+Sketch uses 816289 bytes (62%) of program storage space. Maximum is 1310720 bytes.
+Bench unit build (ALLOW_SIM_BATT 1):
+Sketch uses 816501 bytes (62%) of program storage space. Maximum is 1310720 bytes.
+Wokwi build (SIMULATION 1, DHT22):
+Sketch uses 807585 bytes (61%) of program storage space. Maximum is 1310720 bytes.
+Cloud settings (USE_TLS 1, port 8883, MQTT login):
+Sketch uses 936025 bytes (71%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 46564 bytes (14%) of dynamic memory, leaving 281116 bytes for local variables. Maximum is 327680 bytes.
+
+Earlier, v0.4.1 (Nov 8-10): 815873 bytes (62%); bench 816053; Wokwi 807141; cloud 935625 (71%).
+
+PlantCare.ino v0.4.3 (Nov 27), Arduino-ESP32 core 2.0.9, board esp32:esp32:esp32, no errors or warnings:
+  Main build (laptop settings):            814433 bytes (62%), globals 45536 bytes (13%)
+  Bench build (ALLOW_SIM_BATT 1):          814617 bytes (62%)
+  Cloud settings (USE_TLS 1, port 8883):   934153 bytes (71%), globals 46564 bytes (14%)
+  Wokwi build (SIMULATION 1, DHT22):       805733 bytes (61%)
+BenchTest.ino v1.1 (Nov 27):               761993 bytes (58%)
+Libraries: PubSubClient 2.8, ArduinoJson 7.2.1, Adafruit BME280 2.2.4, Adafruit Unified Sensor 1.1.14,
+Adafruit BusIO 1.16.1, BH1750 (claws, current). The PC test harness (tests 1-25) was not re-run for v0.4.3.
+
+=== 2026-11-29: v0.4.4 ===
+PlantCare v0.4.4 / BenchTest v1.1 - arduino-cli compile, esp32:esp32:esp32 (core 2.0.9), --warnings default
+0 errors, 0 warnings in all five builds.
+
+build                                   program storage           global variables
+main  (laptop secrets, 1883, no TLS)    814537 bytes (62%)        45536 bytes (13%)
+bench (ALLOW_SIM_BATT 1)                814725 bytes (62%)        45536 bytes (13%)
+cloud (USE_TLS 1, 8883, user/pass)      934253 bytes (71%)        46564 bytes (14%)
+Wokwi (its secrets.h, SIMULATION 1, DHT22) 805841 bytes (61%)     45424 bytes (13%)
+BenchTest v1.1                          761993 bytes (58%)        44620 bytes (13%)
+Maximums: 1310720 bytes program storage, 327680 bytes dynamic memory.

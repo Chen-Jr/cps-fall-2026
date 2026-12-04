@@ -1,0 +1,520 @@
+===== test 1 =====
+[    0.000 s] 
+[    0.000 s] [BOOT] #1 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[    0.000 s] [BOOT] pumps OFF verified
+[    0.000 s] [CYCLE] 1
+[    0.352 s] [SENS] moisture 19.9 (raw 2641)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[    0.352 s] [CTRL] dry reading 1 of 3 (19.9% < 35.0%)
+[    0.352 s] [CTRL] not watering yet: waiting for confirmation
+[    3.312 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[    3.312 s] [SLEEP] deep sleep 900 s
+[  903.312 s] 
+[  903.312 s] [BOOT] #2 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  903.312 s] [BOOT] pumps OFF verified
+[  903.312 s] [CYCLE] 2
+[  903.664 s] [SENS] moisture 20.1 (raw 2639)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[  903.664 s] [CTRL] dry reading 2 of 3 (20.1% < 35.0%)
+[  903.664 s] [CTRL] not watering yet: waiting for confirmation
+[  906.624 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  906.624 s] [SLEEP] deep sleep 900 s
+[ 1806.624 s] 
+[ 1806.624 s] [BOOT] #3 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 1806.624 s] [BOOT] pumps OFF verified
+[ 1806.624 s] [CYCLE] 3
+[ 1806.976 s] [SENS] moisture 20.1 (raw 2639)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 1806.976 s] [CTRL] dry reading 3 of 3 (20.1% < 35.0%)
+[ 1806.976 s] [CTRL] dryness confirmed: watering
+[ 1806.976 s] [PUMP] water ON for 2000 ms
+[ 1808.976 s] [PUMP] water OFF
+[ 1869.008 s] [CTRL] after pulse 1: moisture 22.1%
+[ 1869.008 s] [PUMP] water ON for 2000 ms
+[ 1871.008 s] [PUMP] water OFF
+[ 1931.040 s] [CTRL] after pulse 2: moisture 24.0%
+[ 1931.040 s] [PUMP] water ON for 2000 ms
+[ 1933.040 s] [PUMP] water OFF
+[ 1993.072 s] [CTRL] after pulse 3: moisture 26.0%
+[ 1993.072 s] [PUMP] water ON for 2000 ms
+[ 1995.072 s] [PUMP] water OFF
+[ 2055.104 s] [CTRL] after pulse 4: moisture 27.9%
+[ 2055.104 s] [CTRL] watered 4 pulse(s), 160 mL today; lockout 1800 s
+[ 2058.064 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 2058.064 s] [SLEEP] deep sleep 900 s
+
+--- published ---
+[    1.802 s] wake 1 plants/pot01/telemetry {"ts":1795114801,"cycle":1,"boot":1,"batt_v":3.85,"moist_raw":2641,"moist_pct":19.94444,"dry_streak":1,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false}
+[    1.807 s] wake 1 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[  905.114 s] wake 2 plants/pot01/telemetry {"ts":1795115705,"cycle":2,"boot":2,"batt_v":3.85,"moist_raw":2639,"moist_pct":20.05556,"dry_streak":2,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3312}
+[  905.119 s] wake 2 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 2056.554 s] wake 3 plants/pot01/telemetry {"ts":1795116856,"cycle":3,"boot":3,"batt_v":3.85,"moist_raw":2497,"moist_pct":27.94444,"dry_streak":3,"reservoir_ok":true,"watered_ml":160,"pump_ms":8000,"light_on":false,"prev_awake_ms":3312}
+[ 2056.559 s] wake 3 plants/pot01/state (retained) {"water_ml_today":160,"lux_kh_today":0,"last_water_ts":1795116855,"fault_no_rise":false,"lockout_s_left":1800,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+===== test 2 =====
+[    0.000 s] 
+[    0.000 s] [BOOT] #1 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[    0.000 s] [BOOT] pumps OFF verified
+[    0.000 s] [CYCLE] 1
+[    0.352 s] [SENS] moisture 20.0 (raw 2640)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[    0.352 s] [CTRL] dry reading 1 of 3 (20.0% < 35.0%)
+[    0.352 s] [CTRL] not watering yet: waiting for confirmation
+[    3.312 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[    3.312 s] [SLEEP] deep sleep 900 s
+[  903.312 s] 
+[  903.312 s] [BOOT] #2 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  903.312 s] [BOOT] pumps OFF verified
+[  903.312 s] [CYCLE] 2
+[  903.664 s] [SENS] moisture 20.0 (raw 2640)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[  903.664 s] [CTRL] dry reading 2 of 3 (20.0% < 35.0%)
+[  903.664 s] [CTRL] not watering yet: waiting for confirmation
+[  906.624 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  906.624 s] [SLEEP] deep sleep 900 s
+[ 1806.624 s] 
+[ 1806.624 s] [BOOT] #3 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 1806.624 s] [BOOT] pumps OFF verified
+[ 1806.624 s] [CYCLE] 3
+[ 1806.976 s] [SENS] moisture 20.0 (raw 2640)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 1806.976 s] [CTRL] dry reading 3 of 3 (20.0% < 35.0%)
+[ 1806.976 s] [CTRL] dryness confirmed: watering
+[ 1806.976 s] [PUMP] water ON for 2000 ms
+[ 1808.976 s] [PUMP] water OFF
+[ 1869.008 s] [CTRL] after pulse 1: moisture 22.1%
+[ 1869.008 s] [PUMP] water ON for 2000 ms
+[ 1871.008 s] [PUMP] water OFF
+[ 1931.040 s] [CTRL] after pulse 2: moisture 24.1%
+[ 1931.040 s] [PUMP] water ON for 2000 ms
+[ 1933.040 s] [PUMP] water OFF
+[ 1993.072 s] [CTRL] after pulse 3: moisture 26.1%
+[ 1993.072 s] [PUMP] water ON for 2000 ms
+[ 1995.072 s] [PUMP] water OFF
+[ 2055.104 s] [CTRL] after pulse 4: moisture 28.0%
+[ 2055.104 s] [CTRL] watered 4 pulse(s), 160 mL today; lockout 1800 s
+[ 2058.064 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 2058.064 s] [SLEEP] deep sleep 900 s
+[ 2958.064 s] 
+[ 2958.064 s] [BOOT] #4 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 2958.064 s] [BOOT] pumps OFF verified
+[ 2958.064 s] [CYCLE] 4
+[ 2958.416 s] [SENS] moisture 28.0 (raw 2496)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 2958.416 s] [CTRL] dry reading 4 of 3 (28.0% < 35.0%)
+[ 2958.416 s] [CTRL] watering paused: lockout, 900 s left
+[ 2961.376 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 2961.376 s] [SLEEP] deep sleep 900 s
+[ 3861.376 s] 
+[ 3861.376 s] [BOOT] #5 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 3861.376 s] [BOOT] pumps OFF verified
+[ 3861.376 s] [CYCLE] 5
+[ 3861.729 s] [SENS] moisture 28.1 (raw 2495)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 3861.729 s] [CTRL] dry reading 5 of 3 (28.1% < 35.0%)
+[ 3861.729 s] [CTRL] dryness confirmed: watering
+[ 3861.729 s] [PUMP] water ON for 2000 ms
+[ 3863.729 s] [PUMP] water OFF
+[ 3923.761 s] [CTRL] after pulse 1: moisture 30.0%
+[ 3923.761 s] [PUMP] water ON for 2000 ms
+[ 3925.761 s] [PUMP] water OFF
+[ 3985.793 s] [CTRL] after pulse 2: moisture 32.0%
+[ 3985.793 s] [PUMP] water ON for 2000 ms
+[ 3987.793 s] [PUMP] water OFF
+[ 4047.825 s] [CTRL] after pulse 3: moisture 34.1%
+[ 4047.825 s] [PUMP] water ON for 2000 ms
+[ 4049.825 s] [PUMP] water OFF
+[ 4109.857 s] [CTRL] after pulse 4: moisture 36.1%
+[ 4109.857 s] [CTRL] watered 4 pulse(s), 320 mL today; lockout 1800 s
+[ 4112.817 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 4112.817 s] [SLEEP] deep sleep 900 s
+[ 5012.817 s] 
+[ 5012.817 s] [BOOT] #6 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 5012.817 s] [BOOT] pumps OFF verified
+[ 5012.817 s] [CYCLE] 6
+[ 5013.169 s] [SENS] moisture 36.0 (raw 2352)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 5013.169 s] [CTRL] moisture back above threshold, dry count reset
+[ 5016.129 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 5016.129 s] [SLEEP] deep sleep 900 s
+[ 5916.129 s] 
+[ 5916.129 s] [BOOT] #7 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 5916.129 s] [BOOT] pumps OFF verified
+[ 5916.129 s] [CYCLE] 7
+[ 5916.481 s] [SENS] moisture 36.0 (raw 2352)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 5919.441 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 5919.441 s] [SLEEP] deep sleep 900 s
+
+--- published ---
+[    1.802 s] wake 1 plants/pot01/telemetry {"ts":1795114801,"cycle":1,"boot":1,"batt_v":3.85,"moist_raw":2640,"moist_pct":20,"dry_streak":1,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false}
+[    1.807 s] wake 1 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[  905.114 s] wake 2 plants/pot01/telemetry {"ts":1795115705,"cycle":2,"boot":2,"batt_v":3.85,"moist_raw":2640,"moist_pct":20,"dry_streak":2,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3312}
+[  905.119 s] wake 2 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 2056.554 s] wake 3 plants/pot01/telemetry {"ts":1795116856,"cycle":3,"boot":3,"batt_v":3.85,"moist_raw":2496,"moist_pct":28,"dry_streak":3,"reservoir_ok":true,"watered_ml":160,"pump_ms":8000,"light_on":false,"prev_awake_ms":3312}
+[ 2056.559 s] wake 3 plants/pot01/state (retained) {"water_ml_today":160,"lux_kh_today":0,"last_water_ts":1795116855,"fault_no_rise":false,"lockout_s_left":1800,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 2959.866 s] wake 4 plants/pot01/telemetry {"ts":1795117759,"cycle":4,"boot":4,"batt_v":3.85,"moist_raw":2496,"moist_pct":28,"dry_streak":4,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":251440,"prev_light_sleep_ms":240000}
+[ 2959.871 s] wake 4 plants/pot01/state (retained) {"water_ml_today":160,"lux_kh_today":0,"last_water_ts":1795116855,"fault_no_rise":false,"lockout_s_left":900,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 4111.307 s] wake 5 plants/pot01/telemetry {"ts":1795118911,"cycle":5,"boot":5,"batt_v":3.85,"moist_raw":2351,"moist_pct":36.05556,"dry_streak":5,"reservoir_ok":true,"watered_ml":160,"pump_ms":8000,"light_on":false,"prev_awake_ms":3312}
+[ 4111.312 s] wake 5 plants/pot01/state (retained) {"water_ml_today":320,"lux_kh_today":0,"last_water_ts":1795118909,"fault_no_rise":false,"lockout_s_left":1800,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 5014.619 s] wake 6 plants/pot01/telemetry {"ts":1795119814,"cycle":6,"boot":6,"batt_v":3.85,"moist_raw":2352,"moist_pct":36,"dry_streak":0,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":251440,"prev_light_sleep_ms":240000}
+[ 5014.624 s] wake 6 plants/pot01/state (retained) {"water_ml_today":320,"lux_kh_today":0,"last_water_ts":1795118909,"fault_no_rise":false,"lockout_s_left":900,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 5917.931 s] wake 7 plants/pot01/telemetry {"ts":1795120717,"cycle":7,"boot":7,"batt_v":3.85,"moist_raw":2352,"moist_pct":36,"dry_streak":0,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3312}
+[ 5917.936 s] wake 7 plants/pot01/state (retained) {"water_ml_today":320,"lux_kh_today":0,"last_water_ts":1795118909,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+===== test 3 =====
+[    0.000 s] 
+[    0.000 s] [BOOT] #1 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[    0.000 s] [BOOT] pumps OFF verified
+[    0.000 s] [CYCLE] 1
+[    0.352 s] [SENS] moisture 20.0 (raw 2640)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[    0.352 s] [CTRL] dry reading 1 of 3 (20.0% < 35.0%)
+[    0.352 s] [CTRL] not watering yet: waiting for confirmation
+[    3.312 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[    3.312 s] [SLEEP] deep sleep 600 s
+[  603.312 s] 
+[  603.312 s] [BOOT] #2 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  603.312 s] [BOOT] pumps OFF verified
+[  603.312 s] [CYCLE] 2
+[  603.664 s] [SENS] moisture 20.0 (raw 2640)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[  603.664 s] [CTRL] dry reading 2 of 3 (20.0% < 35.0%)
+[  603.664 s] [CTRL] not watering yet: waiting for confirmation
+[  606.624 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  606.624 s] [SLEEP] deep sleep 600 s
+[ 1206.624 s] 
+[ 1206.624 s] [BOOT] #3 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 1206.624 s] [BOOT] pumps OFF verified
+[ 1206.624 s] [CYCLE] 3
+[ 1206.976 s] [SENS] moisture 20.1 (raw 2639)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 1206.976 s] [CTRL] dry reading 3 of 3 (20.1% < 35.0%)
+[ 1206.976 s] [CTRL] dryness confirmed: watering
+[ 1206.976 s] [PUMP] water ON for 2000 ms
+[ 1208.976 s] [PUMP] water OFF
+[ 1269.008 s] [CTRL] after pulse 1: moisture 22.1%
+[ 1269.008 s] [PUMP] water ON for 2000 ms
+[ 1271.008 s] [PUMP] water OFF
+[ 1331.040 s] [CTRL] after pulse 2: moisture 24.1%
+[ 1331.040 s] [PUMP] water ON for 2000 ms
+[ 1333.040 s] [PUMP] water OFF
+[ 1393.072 s] [CTRL] after pulse 3: moisture 26.1%
+[ 1393.072 s] [PUMP] water ON for 2000 ms
+[ 1395.072 s] [PUMP] water OFF
+[ 1455.104 s] [CTRL] after pulse 4: moisture 28.1%
+[ 1455.104 s] [CTRL] watered 4 pulse(s), 160 mL today; lockout 1800 s
+[ 1458.064 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 1458.064 s] [SLEEP] deep sleep 600 s
+[ 2058.064 s] 
+[ 2058.064 s] [BOOT] #4 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 2058.064 s] [BOOT] pumps OFF verified
+[ 2058.064 s] [CYCLE] 4
+[ 2058.416 s] [SENS] moisture 28.1 (raw 2495)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 2058.416 s] [CTRL] dry reading 4 of 3 (28.1% < 35.0%)
+[ 2058.416 s] [CTRL] watering paused: lockout, 1200 s left
+[ 2061.376 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 2061.376 s] [SLEEP] deep sleep 600 s
+[ 2661.376 s] 
+[ 2661.376 s] [BOOT] #5 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 2661.376 s] [BOOT] pumps OFF verified
+[ 2661.376 s] [CYCLE] 5
+[ 2661.729 s] [SENS] moisture 28.0 (raw 2496)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 2661.729 s] [CTRL] dry reading 5 of 3 (28.0% < 35.0%)
+[ 2661.729 s] [CTRL] watering paused: lockout, 600 s left
+[ 2664.689 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 2664.689 s] [SLEEP] deep sleep 600 s
+[ 3264.689 s] 
+[ 3264.689 s] [BOOT] #6 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 3264.689 s] [BOOT] pumps OFF verified
+[ 3264.689 s] [CYCLE] 6
+[ 3265.041 s] [SENS] moisture 28.0 (raw 2496)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 3265.041 s] [CTRL] dry reading 6 of 3 (28.0% < 35.0%)
+[ 3265.041 s] [CTRL] dryness confirmed: watering
+[ 3265.041 s] [PUMP] water ON for 2000 ms
+[ 3267.041 s] [PUMP] water OFF
+[ 3327.073 s] [CTRL] after pulse 1: moisture 30.0%
+[ 3327.073 s] [PUMP] water ON for 2000 ms
+[ 3329.073 s] [PUMP] water OFF
+[ 3389.105 s] [CTRL] after pulse 2: moisture 32.1%
+[ 3389.105 s] [PUMP] water ON for 2000 ms
+[ 3391.105 s] [PUMP] water OFF
+[ 3451.137 s] [CTRL] after pulse 3: moisture 34.1%
+[ 3451.137 s] [PUMP] water ON for 2000 ms
+[ 3453.137 s] [PUMP] water OFF
+[ 3513.169 s] [CTRL] after pulse 4: moisture 36.1%
+[ 3513.169 s] [CTRL] watered 4 pulse(s), 320 mL today; lockout 1800 s
+[ 3516.129 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 3516.129 s] [SLEEP] deep sleep 600 s
+
+--- published ---
+[    1.802 s] wake 1 plants/pot01/telemetry {"ts":1795114801,"cycle":1,"boot":1,"batt_v":3.85,"moist_raw":2640,"moist_pct":20,"dry_streak":1,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false}
+[    1.807 s] wake 1 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[  605.114 s] wake 2 plants/pot01/telemetry {"ts":1795115405,"cycle":2,"boot":2,"batt_v":3.85,"moist_raw":2640,"moist_pct":20,"dry_streak":2,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3312}
+[  605.119 s] wake 2 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 1456.554 s] wake 3 plants/pot01/telemetry {"ts":1795116256,"cycle":3,"boot":3,"batt_v":3.85,"moist_raw":2495,"moist_pct":28.05556,"dry_streak":3,"reservoir_ok":true,"watered_ml":160,"pump_ms":8000,"light_on":false,"prev_awake_ms":3312}
+[ 1456.559 s] wake 3 plants/pot01/state (retained) {"water_ml_today":160,"lux_kh_today":0,"last_water_ts":1795116255,"fault_no_rise":false,"lockout_s_left":1800,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 2059.866 s] wake 4 plants/pot01/telemetry {"ts":1795116859,"cycle":4,"boot":4,"batt_v":3.85,"moist_raw":2495,"moist_pct":28.05556,"dry_streak":4,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":251440,"prev_light_sleep_ms":240000}
+[ 2059.871 s] wake 4 plants/pot01/state (retained) {"water_ml_today":160,"lux_kh_today":0,"last_water_ts":1795116255,"fault_no_rise":false,"lockout_s_left":1200,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 2663.179 s] wake 5 plants/pot01/telemetry {"ts":1795117463,"cycle":5,"boot":5,"batt_v":3.85,"moist_raw":2496,"moist_pct":28,"dry_streak":5,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3312}
+[ 2663.184 s] wake 5 plants/pot01/state (retained) {"water_ml_today":160,"lux_kh_today":0,"last_water_ts":1795116255,"fault_no_rise":false,"lockout_s_left":600,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 3514.619 s] wake 6 plants/pot01/telemetry {"ts":1795118314,"cycle":6,"boot":6,"batt_v":3.85,"moist_raw":2351,"moist_pct":36.05556,"dry_streak":6,"reservoir_ok":true,"watered_ml":160,"pump_ms":8000,"light_on":false,"prev_awake_ms":3312}
+[ 3514.624 s] wake 6 plants/pot01/state (retained) {"water_ml_today":320,"lux_kh_today":0,"last_water_ts":1795118313,"fault_no_rise":false,"lockout_s_left":1800,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+===== test 4 =====
+[    0.000 s] 
+[    0.000 s] [BOOT] #1 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[    0.000 s] [BOOT] pumps OFF verified
+[    0.000 s] [CYCLE] 1
+[    0.352 s] [SENS] moisture 20.1 (raw 2639)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[    0.352 s] [CTRL] dry reading 1 of 3 (20.1% < 35.0%)
+[    0.352 s] [CTRL] not watering yet: waiting for confirmation
+[    3.312 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[    3.312 s] [SLEEP] deep sleep 900 s
+[  903.312 s] 
+[  903.312 s] [BOOT] #2 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  903.312 s] [BOOT] pumps OFF verified
+[  903.312 s] [CYCLE] 2
+[  903.664 s] [SENS] moisture 20.1 (raw 2639)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[  903.664 s] [CTRL] dry reading 2 of 3 (20.1% < 35.0%)
+[  903.664 s] [CTRL] not watering yet: waiting for confirmation
+[  906.624 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  906.624 s] [SLEEP] deep sleep 900 s
+[ 1811.624 s] 
+[ 1811.624 s] [BOOT] #1 fw 0.4.5 reset=brownout water_pump=OFF nutrient_pump=OFF
+[ 1811.624 s] [BOOT] pumps OFF verified
+[ 1811.624 s] [BOOT] guard restored after brownout reset: 0 mL today (day -1), no_rise clear, lockout 1800 s
+[ 1811.624 s] [ALERT] unexpected_reset:brownout
+[ 1811.624 s] [CYCLE] 1
+[ 1811.976 s] [SENS] moisture 20.1 (raw 2639)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 1811.976 s] [CTRL] dry reading 1 of 3 (20.1% < 35.0%)
+[ 1811.976 s] [CTRL] not watering yet: waiting for confirmation
+[ 1814.941 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 1814.941 s] [SLEEP] deep sleep 900 s
+[ 2714.941 s] 
+[ 2714.941 s] [BOOT] #2 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 2714.941 s] [BOOT] pumps OFF verified
+[ 2714.941 s] [CYCLE] 2
+[ 2715.293 s] [SENS] moisture 20.1 (raw 2639)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 2715.293 s] [CTRL] dry reading 2 of 3 (20.1% < 35.0%)
+[ 2715.293 s] [CTRL] not watering yet: waiting for confirmation
+[ 2718.253 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 2718.253 s] [SLEEP] deep sleep 900 s
+[ 3618.253 s] 
+[ 3618.253 s] [BOOT] #3 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 3618.253 s] [BOOT] pumps OFF verified
+[ 3618.253 s] [CYCLE] 3
+[ 3618.606 s] [SENS] moisture 20.0 (raw 2640)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 3618.606 s] [CTRL] dry reading 3 of 3 (20.0% < 35.0%)
+[ 3618.606 s] [CTRL] dryness confirmed: watering
+[ 3618.606 s] [PUMP] water ON for 2000 ms
+[ 3620.606 s] [PUMP] water OFF
+[ 3680.638 s] [CTRL] after pulse 1: moisture 20.1%
+[ 3680.638 s] [PUMP] water ON for 2000 ms
+[ 3682.638 s] [PUMP] water OFF
+[ 3742.670 s] [CTRL] after pulse 2: moisture 20.1%
+[ 3742.670 s] [PUMP] water ON for 2000 ms
+[ 3744.670 s] [PUMP] water OFF
+[ 3804.702 s] [CTRL] after pulse 3: moisture 20.1%
+[ 3804.702 s] [PUMP] water ON for 2000 ms
+[ 3806.702 s] [PUMP] water OFF
+[ 3866.734 s] [CTRL] after pulse 4: moisture 20.0%
+[ 3866.734 s] [CTRL] watered 4 pulse(s), 160 mL today; lockout 1800 s
+[ 3866.734 s] [ALERT] no_rise
+[ 3869.699 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 3869.699 s] [SLEEP] deep sleep 900 s
+[ 4769.699 s] 
+[ 4769.699 s] [BOOT] #4 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 4769.699 s] [BOOT] pumps OFF verified
+[ 4769.699 s] [CYCLE] 4
+[ 4770.051 s] [SENS] moisture 20.0 (raw 2640)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 4770.051 s] [CTRL] dry reading 4 of 3 (20.0% < 35.0%)
+[ 4770.051 s] [CTRL] watering blocked: no_rise fault not cleared
+[ 4773.011 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 4773.011 s] [SLEEP] deep sleep 900 s
+
+--- published ---
+[    1.802 s] wake 1 plants/pot01/telemetry {"ts":1795114801,"cycle":1,"boot":1,"batt_v":3.85,"moist_raw":2639,"moist_pct":20.05556,"dry_streak":1,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false}
+[    1.807 s] wake 1 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[  905.114 s] wake 2 plants/pot01/telemetry {"ts":1795115705,"cycle":2,"boot":2,"batt_v":3.85,"moist_raw":2639,"moist_pct":20.05556,"dry_streak":2,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3312}
+[  905.119 s] wake 2 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 1813.426 s] wake 3 plants/pot01/telemetry {"ts":1795116613,"cycle":1,"boot":1,"batt_v":3.85,"moist_raw":2639,"moist_pct":20.05556,"dry_streak":1,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"reset":"brownout","light_on":false}
+[ 1813.431 s] wake 3 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":1800,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 1813.436 s] wake 3 plants/pot01/alert {"kind":"unexpected_reset:brownout","ts":1795116613}
+[ 2716.743 s] wake 4 plants/pot01/telemetry {"ts":1795117516,"cycle":2,"boot":2,"batt_v":3.85,"moist_raw":2639,"moist_pct":20.05556,"dry_streak":2,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3317}
+[ 2716.748 s] wake 4 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":900,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 3868.184 s] wake 5 plants/pot01/telemetry {"ts":1795118668,"cycle":3,"boot":3,"batt_v":3.85,"moist_raw":2640,"moist_pct":20,"dry_streak":3,"reservoir_ok":true,"watered_ml":160,"pump_ms":8000,"light_on":false,"prev_awake_ms":3312}
+[ 3868.189 s] wake 5 plants/pot01/state (retained) {"water_ml_today":160,"lux_kh_today":0,"last_water_ts":1795118666,"fault_no_rise":true,"lockout_s_left":1800,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 3868.194 s] wake 5 plants/pot01/alert {"kind":"no_rise","ts":1795118668}
+[ 4771.501 s] wake 6 plants/pot01/telemetry {"ts":1795119571,"cycle":4,"boot":4,"batt_v":3.85,"moist_raw":2640,"moist_pct":20,"dry_streak":4,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":251445,"prev_light_sleep_ms":240000}
+[ 4771.506 s] wake 6 plants/pot01/state (retained) {"water_ml_today":160,"lux_kh_today":0,"last_water_ts":1795118666,"fault_no_rise":true,"lockout_s_left":900,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+===== test 5 =====
+[    0.000 s] 
+[    0.000 s] [BOOT] #1 fw 0.4.5 reset=deep_sleep_wake water_pump=ON! nutrient_pump=OFF
+[    0.000 s] [ALERT] boot_fault:pump_pin_high
+[    0.000 s] [CYCLE] 1
+[    0.352 s] [SENS] moisture 20.0 (raw 2640)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[    0.352 s] [CTRL] dry reading 1 of 3 (20.0% < 35.0%)
+[    0.352 s] [CTRL] not watering yet: waiting for confirmation
+[    3.317 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[    3.317 s] [SLEEP] deep sleep 900 s
+[  903.317 s] 
+[  903.317 s] [BOOT] #2 fw 0.4.5 reset=deep_sleep_wake water_pump=ON! nutrient_pump=OFF
+[  903.317 s] [ALERT] boot_fault:pump_pin_high
+[  903.317 s] [CYCLE] 2
+[  903.669 s] [SENS] moisture 20.0 (raw 2640)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[  903.669 s] [CTRL] dry reading 2 of 3 (20.0% < 35.0%)
+[  903.669 s] [CTRL] not watering yet: waiting for confirmation
+[  906.634 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  906.634 s] [SLEEP] deep sleep 900 s
+[ 1806.634 s] 
+[ 1806.634 s] [BOOT] #3 fw 0.4.5 reset=deep_sleep_wake water_pump=ON! nutrient_pump=OFF
+[ 1806.634 s] [ALERT] boot_fault:pump_pin_high
+[ 1806.634 s] [CYCLE] 3
+[ 1806.986 s] [SENS] moisture 20.1 (raw 2639)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 1806.986 s] [CTRL] dry reading 3 of 3 (20.1% < 35.0%)
+[ 1806.986 s] [CTRL] watering blocked: pump pin fault at boot
+[ 1809.951 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 1809.951 s] [SLEEP] deep sleep 900 s
+[ 2709.951 s] 
+[ 2709.951 s] [BOOT] #4 fw 0.4.5 reset=deep_sleep_wake water_pump=ON! nutrient_pump=OFF
+[ 2709.951 s] [ALERT] boot_fault:pump_pin_high
+[ 2709.951 s] [CYCLE] 4
+[ 2710.303 s] [SENS] moisture 20.1 (raw 2639)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 2710.303 s] [CTRL] dry reading 4 of 3 (20.1% < 35.0%)
+[ 2710.303 s] [CTRL] watering blocked: pump pin fault at boot
+[ 2713.268 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 2713.268 s] [SLEEP] deep sleep 900 s
+[ 3613.268 s] 
+[ 3613.268 s] [BOOT] #5 fw 0.4.5 reset=deep_sleep_wake water_pump=ON! nutrient_pump=OFF
+[ 3613.268 s] [ALERT] boot_fault:pump_pin_high
+[ 3613.268 s] [CYCLE] 5
+[ 3613.621 s] [SENS] moisture 20.1 (raw 2639)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 3613.621 s] [CTRL] dry reading 5 of 3 (20.1% < 35.0%)
+[ 3613.621 s] [CTRL] watering blocked: pump pin fault at boot
+[ 3616.586 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 3616.586 s] [SLEEP] deep sleep 900 s
+[ 4516.586 s] 
+[ 4516.586 s] [BOOT] #6 fw 0.4.5 reset=deep_sleep_wake water_pump=ON! nutrient_pump=OFF
+[ 4516.586 s] [ALERT] boot_fault:pump_pin_high
+[ 4516.586 s] [CYCLE] 6
+[ 4516.938 s] [SENS] moisture 20.1 (raw 2639)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 4516.938 s] [CTRL] dry reading 6 of 3 (20.1% < 35.0%)
+[ 4516.938 s] [CTRL] watering blocked: pump pin fault at boot
+[ 4519.903 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 4519.903 s] [SLEEP] deep sleep 900 s
+[ 5419.903 s] 
+[ 5419.903 s] [BOOT] #7 fw 0.4.5 reset=deep_sleep_wake water_pump=ON! nutrient_pump=OFF
+[ 5419.903 s] [ALERT] boot_fault:pump_pin_high
+[ 5419.903 s] [CYCLE] 7
+[ 5420.255 s] [SENS] moisture 20.1 (raw 2639)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 5420.255 s] [CTRL] dry reading 7 of 3 (20.1% < 35.0%)
+[ 5420.255 s] [CTRL] watering blocked: pump pin fault at boot
+[ 5423.220 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 5423.220 s] [SLEEP] deep sleep 900 s
+[ 6323.220 s] 
+[ 6323.220 s] [BOOT] #8 fw 0.4.5 reset=deep_sleep_wake water_pump=ON! nutrient_pump=OFF
+[ 6323.220 s] [ALERT] boot_fault:pump_pin_high
+[ 6323.220 s] [CYCLE] 8
+[ 6323.572 s] [SENS] moisture 19.9 (raw 2641)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 6323.572 s] [CTRL] dry reading 8 of 3 (19.9% < 35.0%)
+[ 6323.572 s] [CTRL] watering blocked: pump pin fault at boot
+[ 6326.537 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 6326.537 s] [SLEEP] deep sleep 900 s
+[ 7226.537 s] 
+[ 7226.537 s] [BOOT] #9 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 7226.537 s] [BOOT] pumps OFF verified
+[ 7226.537 s] [CYCLE] 9
+[ 7226.889 s] [SENS] moisture 20.1 (raw 2639)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 7226.889 s] [CTRL] dry reading 9 of 3 (20.1% < 35.0%)
+[ 7226.889 s] [CTRL] dryness confirmed: watering
+[ 7226.889 s] [PUMP] water ON for 2000 ms
+[ 7228.889 s] [PUMP] water OFF
+[ 7288.921 s] [CTRL] after pulse 1: moisture 22.0%
+[ 7288.921 s] [PUMP] water ON for 2000 ms
+[ 7290.921 s] [PUMP] water OFF
+[ 7350.953 s] [CTRL] after pulse 2: moisture 24.1%
+[ 7350.953 s] [PUMP] water ON for 2000 ms
+[ 7352.953 s] [PUMP] water OFF
+[ 7412.985 s] [CTRL] after pulse 3: moisture 26.0%
+[ 7412.985 s] [PUMP] water ON for 2000 ms
+[ 7414.985 s] [PUMP] water OFF
+[ 7475.017 s] [CTRL] after pulse 4: moisture 28.0%
+[ 7475.017 s] [CTRL] watered 4 pulse(s), 160 mL today; lockout 1800 s
+[ 7477.977 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 7477.977 s] [SLEEP] deep sleep 900 s
+[ 8377.977 s] 
+[ 8377.977 s] [BOOT] #10 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 8377.977 s] [BOOT] pumps OFF verified
+[ 8377.977 s] [CYCLE] 10
+[ 8378.329 s] [SENS] moisture 28.0 (raw 2496)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 8378.329 s] [CTRL] dry reading 10 of 3 (28.0% < 35.0%)
+[ 8378.329 s] [CTRL] watering paused: lockout, 900 s left
+[ 8381.289 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 8381.289 s] [SLEEP] deep sleep 900 s
+[ 9281.289 s] 
+[ 9281.289 s] [BOOT] #11 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[ 9281.289 s] [BOOT] pumps OFF verified
+[ 9281.289 s] [CYCLE] 11
+[ 9281.641 s] [SENS] moisture 28.0 (raw 2496)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[ 9281.641 s] [CTRL] dry reading 11 of 3 (28.0% < 35.0%)
+[ 9281.641 s] [CTRL] dryness confirmed: watering
+[ 9281.641 s] [PUMP] water ON for 2000 ms
+[ 9283.641 s] [PUMP] water OFF
+[ 9343.673 s] [CTRL] after pulse 1: moisture 30.0%
+[ 9343.673 s] [PUMP] water ON for 2000 ms
+[ 9345.673 s] [PUMP] water OFF
+[ 9405.705 s] [CTRL] after pulse 2: moisture 32.0%
+[ 9405.705 s] [PUMP] water ON for 2000 ms
+[ 9407.705 s] [PUMP] water OFF
+[ 9467.737 s] [CTRL] after pulse 3: moisture 34.0%
+[ 9467.737 s] [PUMP] water ON for 2000 ms
+[ 9469.737 s] [PUMP] water OFF
+[ 9529.769 s] [CTRL] after pulse 4: moisture 36.1%
+[ 9529.769 s] [CTRL] watered 4 pulse(s), 320 mL today; lockout 1800 s
+[ 9532.729 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[ 9532.729 s] [SLEEP] deep sleep 900 s
+[10432.729 s] 
+[10432.729 s] [BOOT] #12 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[10432.729 s] [BOOT] pumps OFF verified
+[10432.729 s] [CYCLE] 12
+[10433.081 s] [SENS] moisture 36.0 (raw 2352)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[10433.081 s] [CTRL] moisture back above threshold, dry count reset
+[10436.041 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[10436.041 s] [SLEEP] deep sleep 900 s
+[11336.041 s] 
+[11336.041 s] [BOOT] #13 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[11336.041 s] [BOOT] pumps OFF verified
+[11336.041 s] [CYCLE] 13
+[11336.393 s] [SENS] moisture 36.0 (raw 2352)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[11339.353 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[11339.353 s] [SLEEP] deep sleep 900 s
+[12239.353 s] 
+[12239.353 s] [BOOT] #14 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[12239.353 s] [BOOT] pumps OFF verified
+[12239.353 s] [CYCLE] 14
+[12239.705 s] [SENS] moisture 36.0 (raw 2352)  air n/a  light n/a  battery 3.85 V (divider)  reservoir OK
+[12242.665 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[12242.665 s] [SLEEP] deep sleep 900 s
+
+--- published ---
+[    1.802 s] wake 1 plants/pot01/telemetry {"ts":1795114801,"cycle":1,"boot":1,"batt_v":3.85,"moist_raw":2640,"moist_pct":20,"dry_streak":1,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false}
+[    1.807 s] wake 1 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":true,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[    1.812 s] wake 1 plants/pot01/alert {"kind":"boot_fault:pump_pin_high","ts":1795114801}
+[  905.119 s] wake 2 plants/pot01/telemetry {"ts":1795115705,"cycle":2,"boot":2,"batt_v":3.85,"moist_raw":2640,"moist_pct":20,"dry_streak":2,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3317}
+[  905.124 s] wake 2 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":true,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[  905.129 s] wake 2 plants/pot01/alert {"kind":"boot_fault:pump_pin_high","ts":1795115705}
+[ 1808.436 s] wake 3 plants/pot01/telemetry {"ts":1795116608,"cycle":3,"boot":3,"batt_v":3.85,"moist_raw":2639,"moist_pct":20.05556,"dry_streak":3,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3317}
+[ 1808.441 s] wake 3 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":true,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 1808.446 s] wake 3 plants/pot01/alert {"kind":"boot_fault:pump_pin_high","ts":1795116608}
+[ 2711.753 s] wake 4 plants/pot01/telemetry {"ts":1795117511,"cycle":4,"boot":4,"batt_v":3.85,"moist_raw":2639,"moist_pct":20.05556,"dry_streak":4,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3317}
+[ 2711.758 s] wake 4 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":true,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 2711.763 s] wake 4 plants/pot01/alert {"kind":"boot_fault:pump_pin_high","ts":1795117511}
+[ 3615.071 s] wake 5 plants/pot01/telemetry {"ts":1795118415,"cycle":5,"boot":5,"batt_v":3.85,"moist_raw":2639,"moist_pct":20.05556,"dry_streak":5,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3317}
+[ 3615.076 s] wake 5 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":true,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 3615.081 s] wake 5 plants/pot01/alert {"kind":"boot_fault:pump_pin_high","ts":1795118415}
+[ 4518.388 s] wake 6 plants/pot01/telemetry {"ts":1795119318,"cycle":6,"boot":6,"batt_v":3.85,"moist_raw":2639,"moist_pct":20.05556,"dry_streak":6,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3317}
+[ 4518.393 s] wake 6 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":true,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 4518.398 s] wake 6 plants/pot01/alert {"kind":"boot_fault:pump_pin_high","ts":1795119318}
+[ 5421.705 s] wake 7 plants/pot01/telemetry {"ts":1795120221,"cycle":7,"boot":7,"batt_v":3.85,"moist_raw":2639,"moist_pct":20.05556,"dry_streak":7,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3317}
+[ 5421.710 s] wake 7 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":true,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 5421.715 s] wake 7 plants/pot01/alert {"kind":"boot_fault:pump_pin_high","ts":1795120221}
+[ 6325.022 s] wake 8 plants/pot01/telemetry {"ts":1795121125,"cycle":8,"boot":8,"batt_v":3.85,"moist_raw":2641,"moist_pct":19.94444,"dry_streak":8,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3317}
+[ 6325.027 s] wake 8 plants/pot01/state (retained) {"water_ml_today":0,"lux_kh_today":0,"last_water_ts":0,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":true,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 6325.032 s] wake 8 plants/pot01/alert {"kind":"boot_fault:pump_pin_high","ts":1795121125}
+[ 7476.467 s] wake 9 plants/pot01/telemetry {"ts":1795122276,"cycle":9,"boot":9,"batt_v":3.85,"moist_raw":2496,"moist_pct":28,"dry_streak":9,"reservoir_ok":true,"watered_ml":160,"pump_ms":8000,"light_on":false,"prev_awake_ms":3317}
+[ 7476.472 s] wake 9 plants/pot01/state (retained) {"water_ml_today":160,"lux_kh_today":0,"last_water_ts":1795122275,"fault_no_rise":false,"lockout_s_left":1800,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 8379.779 s] wake 10 plants/pot01/telemetry {"ts":1795123179,"cycle":10,"boot":10,"batt_v":3.85,"moist_raw":2496,"moist_pct":28,"dry_streak":10,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":251440,"prev_light_sleep_ms":240000}
+[ 8379.784 s] wake 10 plants/pot01/state (retained) {"water_ml_today":160,"lux_kh_today":0,"last_water_ts":1795122275,"fault_no_rise":false,"lockout_s_left":900,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[ 9531.219 s] wake 11 plants/pot01/telemetry {"ts":1795124331,"cycle":11,"boot":11,"batt_v":3.85,"moist_raw":2351,"moist_pct":36.05556,"dry_streak":11,"reservoir_ok":true,"watered_ml":160,"pump_ms":8000,"light_on":false,"prev_awake_ms":3313}
+[ 9531.224 s] wake 11 plants/pot01/state (retained) {"water_ml_today":320,"lux_kh_today":0,"last_water_ts":1795124329,"fault_no_rise":false,"lockout_s_left":1800,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[10434.531 s] wake 12 plants/pot01/telemetry {"ts":1795125234,"cycle":12,"boot":12,"batt_v":3.85,"moist_raw":2352,"moist_pct":36,"dry_streak":0,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":251440,"prev_light_sleep_ms":240000}
+[10434.536 s] wake 12 plants/pot01/state (retained) {"water_ml_today":320,"lux_kh_today":0,"last_water_ts":1795124329,"fault_no_rise":false,"lockout_s_left":900,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[11337.843 s] wake 13 plants/pot01/telemetry {"ts":1795126137,"cycle":13,"boot":13,"batt_v":3.85,"moist_raw":2352,"moist_pct":36,"dry_streak":0,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3312}
+[11337.848 s] wake 13 plants/pot01/state (retained) {"water_ml_today":320,"lux_kh_today":0,"last_water_ts":1795124329,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}
+[12241.155 s] wake 14 plants/pot01/telemetry {"ts":1795127041,"cycle":14,"boot":14,"batt_v":3.85,"moist_raw":2352,"moist_pct":36,"dry_streak":0,"reservoir_ok":true,"watered_ml":0,"pump_ms":0,"light_on":false,"prev_awake_ms":3312}
+[12241.160 s] wake 14 plants/pot01/state (retained) {"water_ml_today":320,"lux_kh_today":0,"last_water_ts":1795124329,"fault_no_rise":false,"lockout_s_left":0,"pumps_inhibited":false,"batt_src":"divider","has_bme280":false,"has_bh1750":false,"has_dht":false,"has_ina219":false,"buffer_on":false,"fw":"0.4.5"}

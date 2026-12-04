@@ -1,0 +1,385 @@
+[      0.0 s] 
+[      0.0 s] [BOOT] #1 fw 0.4.5 reset=power_on water_pump=OFF nutrient_pump=OFF
+[      0.0 s] [BOOT] pumps OFF verified
+[      0.0 s] [BOOT] guard restored after power_on reset: 0 mL today (day -1), no_rise clear, lockout 1800 s
+[      0.0 s] [CYCLE] 1
+[      0.4 s] [SENS] moisture 65.0 (raw 1860)  air n/a  light n/a  battery 3.95 V (ina219)  -46.1 mA  reservoir OK
+[      3.3 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[      3.3 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg -46.1 mA, max -46.0 mA, -0.041 mAh
+[      3.3 s] [SLEEP] deep sleep 900 s
+[    903.3 s] 
+[    903.3 s] [BOOT] #2 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[    903.3 s] [BOOT] pumps OFF verified
+[    903.3 s] [CYCLE] 2
+[    903.7 s] [SENS] moisture 64.4 (raw 1869)  air n/a  light n/a  battery 3.95 V (ina219)  -35.1 mA  reservoir OK
+[    906.6 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[    906.6 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg -35.1 mA, max -35.1 mA, -0.031 mAh
+[    906.6 s] [SLEEP] deep sleep 900 s
+[   1806.6 s] 
+[   1806.6 s] [BOOT] #3 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[   1806.6 s] [BOOT] pumps OFF verified
+[   1806.6 s] [CYCLE] 3
+[   1807.0 s] [SENS] moisture 63.8 (raw 1879)  air n/a  light n/a  battery 3.95 V (ina219)  -23.3 mA  reservoir OK
+[   1809.9 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[   1809.9 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg -23.2 mA, max -23.2 mA, -0.021 mAh
+[   1809.9 s] [SLEEP] deep sleep 900 s
+[   2709.9 s] 
+[   2709.9 s] [BOOT] #4 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[   2709.9 s] [BOOT] pumps OFF verified
+[   2709.9 s] [CYCLE] 4
+[   2710.3 s] [SENS] moisture 63.2 (raw 1888)  air n/a  light n/a  battery 3.95 V (ina219)  -10.6 mA  reservoir OK
+[   2713.3 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[   2713.3 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg -10.6 mA, max -10.5 mA, -0.009 mAh
+[   2713.3 s] [SLEEP] deep sleep 900 s
+[   3613.3 s] 
+[   3613.3 s] [BOOT] #5 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[   3613.3 s] [BOOT] pumps OFF verified
+[   3613.3 s] [CYCLE] 5
+[   3613.6 s] [SENS] moisture 62.7 (raw 1897)  air n/a  light n/a  battery 3.95 V (ina219)  2.8 mA  reservoir OK
+[   3616.6 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[   3616.6 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 2.8 mA, max 2.8 mA, 0.002 mAh
+[   3616.6 s] [SLEEP] deep sleep 900 s
+[   4516.6 s] 
+[   4516.6 s] [BOOT] #6 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[   4516.6 s] [BOOT] pumps OFF verified
+[   4516.6 s] [CYCLE] 6
+[   4516.9 s] [SENS] moisture 62.5 (raw 1900)  air n/a  light n/a  battery 3.95 V (ina219)  16.7 mA  reservoir OK
+[   4519.9 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[   4519.9 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 16.7 mA, max 16.8 mA, 0.015 mAh
+[   4519.9 s] [SLEEP] deep sleep 900 s
+[   5419.9 s] 
+[   5419.9 s] [BOOT] #7 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[   5419.9 s] [BOOT] pumps OFF verified
+[   5419.9 s] [CYCLE] 7
+[   5420.2 s] [SENS] moisture 62.0 (raw 1908)  air n/a  light n/a  battery 3.95 V (ina219)  31.0 mA  reservoir OK
+[   5423.2 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[   5423.2 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 31.1 mA, max 31.1 mA, 0.028 mAh
+[   5423.2 s] [SLEEP] deep sleep 900 s
+[   6323.2 s] 
+[   6323.2 s] [BOOT] #8 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[   6323.2 s] [BOOT] pumps OFF verified
+[   6323.2 s] [CYCLE] 8
+[   6323.6 s] [SENS] moisture 61.9 (raw 1909)  air n/a  light n/a  battery 3.95 V (ina219)  45.7 mA  reservoir OK
+[   6326.5 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[   6326.5 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 45.7 mA, max 45.7 mA, 0.041 mAh
+[   6326.5 s] [SLEEP] deep sleep 900 s
+[   7226.5 s] 
+[   7226.5 s] [BOOT] #9 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[   7226.5 s] [BOOT] pumps OFF verified
+[   7226.5 s] [CYCLE] 9
+[   7226.9 s] [SENS] moisture 61.7 (raw 1913)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[   7229.8 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[   7229.8 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[   7229.8 s] [SLEEP] deep sleep 900 s
+[   8129.8 s] 
+[   8129.8 s] [BOOT] #10 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[   8129.8 s] [BOOT] pumps OFF verified
+[   8129.8 s] [CYCLE] 10
+[   8130.2 s] [SENS] moisture 61.7 (raw 1913)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[   8133.1 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[   8133.1 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[   8133.1 s] [SLEEP] deep sleep 900 s
+[   9033.1 s] 
+[   9033.1 s] [BOOT] #11 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[   9033.1 s] [BOOT] pumps OFF verified
+[   9033.1 s] [CYCLE] 11
+[   9033.5 s] [SENS] moisture 61.2 (raw 1920)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[   9036.5 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[   9036.5 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[   9036.5 s] [SLEEP] deep sleep 900 s
+[   9936.5 s] 
+[   9936.5 s] [BOOT] #12 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[   9936.5 s] [BOOT] pumps OFF verified
+[   9936.5 s] [CYCLE] 12
+[   9936.8 s] [SENS] moisture 61.0 (raw 1924)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[   9939.8 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[   9939.8 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[   9939.8 s] [SLEEP] deep sleep 900 s
+[  10839.8 s] 
+[  10839.8 s] [BOOT] #13 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  10839.8 s] [BOOT] pumps OFF verified
+[  10839.8 s] [CYCLE] 13
+[  10840.1 s] [SENS] moisture 61.1 (raw 1923)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  10843.1 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  10843.1 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  10843.1 s] [SLEEP] deep sleep 900 s
+[  11743.1 s] 
+[  11743.1 s] [BOOT] #14 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  11743.1 s] [BOOT] pumps OFF verified
+[  11743.1 s] [CYCLE] 14
+[  11743.4 s] [SENS] moisture 61.2 (raw 1920)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  11746.4 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  11746.4 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  11746.4 s] [SLEEP] deep sleep 900 s
+[  12646.4 s] 
+[  12646.4 s] [BOOT] #15 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  12646.4 s] [BOOT] pumps OFF verified
+[  12646.4 s] [CYCLE] 15
+[  12646.8 s] [SENS] moisture 60.8 (raw 1928)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  12649.7 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  12649.7 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  12649.7 s] [SLEEP] deep sleep 900 s
+[  13549.7 s] 
+[  13549.7 s] [BOOT] #16 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  13549.7 s] [BOOT] pumps OFF verified
+[  13549.7 s] [CYCLE] 16
+[  13550.1 s] [SENS] moisture 60.8 (raw 1927)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  13553.0 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  13553.0 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  13553.0 s] [SLEEP] deep sleep 900 s
+[  14453.0 s] 
+[  14453.0 s] [BOOT] #17 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  14453.0 s] [BOOT] pumps OFF verified
+[  14453.0 s] [CYCLE] 17
+[  14453.4 s] [SENS] moisture 60.6 (raw 1931)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  14456.3 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  14456.3 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  14456.3 s] [SLEEP] deep sleep 900 s
+[  15356.3 s] 
+[  15356.3 s] [BOOT] #18 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  15356.3 s] [BOOT] pumps OFF verified
+[  15356.3 s] [CYCLE] 18
+[  15356.7 s] [SENS] moisture 60.2 (raw 1936)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  15359.7 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  15359.7 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  15359.7 s] [SLEEP] deep sleep 900 s
+[  16259.7 s] 
+[  16259.7 s] [BOOT] #19 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  16259.7 s] [BOOT] pumps OFF verified
+[  16259.7 s] [CYCLE] 19
+[  16260.0 s] [SENS] moisture 60.5 (raw 1932)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  16263.0 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  16263.0 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  16263.0 s] [SLEEP] deep sleep 900 s
+[  17163.0 s] 
+[  17163.0 s] [BOOT] #20 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  17163.0 s] [BOOT] pumps OFF verified
+[  17163.0 s] [CYCLE] 20
+[  17163.3 s] [SENS] moisture 60.2 (raw 1936)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  17166.3 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  17166.3 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  17166.3 s] [SLEEP] deep sleep 900 s
+[  18066.3 s] 
+[  18066.3 s] [BOOT] #21 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  18066.3 s] [BOOT] pumps OFF verified
+[  18066.3 s] [CYCLE] 21
+[  18066.6 s] [SENS] moisture 60.1 (raw 1938)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  18069.6 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  18069.6 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  18069.6 s] [SLEEP] deep sleep 900 s
+[  18969.6 s] 
+[  18969.6 s] [BOOT] #22 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  18969.6 s] [BOOT] pumps OFF verified
+[  18969.6 s] [CYCLE] 22
+[  18969.9 s] [SENS] moisture 59.8 (raw 1943)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  18972.9 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  18972.9 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  18972.9 s] [SLEEP] deep sleep 900 s
+[  19872.9 s] 
+[  19872.9 s] [BOOT] #23 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  19872.9 s] [BOOT] pumps OFF verified
+[  19872.9 s] [CYCLE] 23
+[  19873.3 s] [SENS] moisture 59.8 (raw 1943)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  19876.2 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  19876.2 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  19876.2 s] [SLEEP] deep sleep 900 s
+[  20776.2 s] 
+[  20776.2 s] [BOOT] #24 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  20776.2 s] [BOOT] pumps OFF verified
+[  20776.2 s] [CYCLE] 24
+[  20776.6 s] [SENS] moisture 59.9 (raw 1942)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  20779.5 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  20779.5 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  20779.5 s] [SLEEP] deep sleep 900 s
+[  21679.5 s] 
+[  21679.5 s] [BOOT] #25 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  21679.5 s] [BOOT] pumps OFF verified
+[  21679.5 s] [CYCLE] 25
+[  21679.9 s] [SENS] moisture 59.6 (raw 1947)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  21682.8 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  21682.8 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  21682.8 s] [SLEEP] deep sleep 900 s
+[  22582.8 s] 
+[  22582.8 s] [BOOT] #26 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  22582.8 s] [BOOT] pumps OFF verified
+[  22582.8 s] [CYCLE] 26
+[  22583.2 s] [SENS] moisture 59.3 (raw 1951)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  22586.2 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  22586.2 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  22586.2 s] [SLEEP] deep sleep 900 s
+[  23486.2 s] 
+[  23486.2 s] [BOOT] #27 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  23486.2 s] [BOOT] pumps OFF verified
+[  23486.2 s] [CYCLE] 27
+[  23486.5 s] [SENS] moisture 59.5 (raw 1948)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  23489.5 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  23489.5 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  23489.5 s] [SLEEP] deep sleep 900 s
+[  24389.5 s] 
+[  24389.5 s] [BOOT] #28 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  24389.5 s] [BOOT] pumps OFF verified
+[  24389.5 s] [CYCLE] 28
+[  24389.8 s] [SENS] moisture 59.4 (raw 1950)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  24392.8 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  24392.8 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  24392.8 s] [SLEEP] deep sleep 900 s
+[  25292.8 s] 
+[  25292.8 s] [BOOT] #29 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  25292.8 s] [BOOT] pumps OFF verified
+[  25292.8 s] [CYCLE] 29
+[  25293.1 s] [SENS] moisture 59.0 (raw 1956)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  25296.1 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  25296.1 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  25296.1 s] [SLEEP] deep sleep 900 s
+[  26196.1 s] 
+[  26196.1 s] [BOOT] #30 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  26196.1 s] [BOOT] pumps OFF verified
+[  26196.1 s] [CYCLE] 30
+[  26196.5 s] [SENS] moisture 58.9 (raw 1957)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  26199.4 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  26199.4 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  26199.4 s] [SLEEP] deep sleep 900 s
+[  27099.4 s] 
+[  27099.4 s] [BOOT] #31 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  27099.4 s] [BOOT] pumps OFF verified
+[  27099.4 s] [CYCLE] 31
+[  27099.8 s] [SENS] moisture 58.8 (raw 1959)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  27102.7 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  27102.7 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  27102.7 s] [SLEEP] deep sleep 900 s
+[  28002.7 s] 
+[  28002.7 s] [BOOT] #32 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  28002.7 s] [BOOT] pumps OFF verified
+[  28002.7 s] [CYCLE] 32
+[  28003.1 s] [SENS] moisture 58.8 (raw 1959)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  28006.0 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  28006.0 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  28006.0 s] [SLEEP] deep sleep 900 s
+[  28906.0 s] 
+[  28906.0 s] [BOOT] #33 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  28906.0 s] [BOOT] pumps OFF verified
+[  28906.0 s] [CYCLE] 33
+[  28906.4 s] [SENS] moisture 58.6 (raw 1963)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  28909.4 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  28909.4 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  28909.4 s] [SLEEP] deep sleep 900 s
+[  29809.4 s] 
+[  29809.4 s] [BOOT] #34 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  29809.4 s] [BOOT] pumps OFF verified
+[  29809.4 s] [CYCLE] 34
+[  29809.7 s] [SENS] moisture 58.6 (raw 1963)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  29812.7 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  29812.7 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  29812.7 s] [SLEEP] deep sleep 900 s
+[  30712.7 s] 
+[  30712.7 s] [BOOT] #35 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  30712.7 s] [BOOT] pumps OFF verified
+[  30712.7 s] [CYCLE] 35
+[  30713.0 s] [SENS] moisture 58.3 (raw 1967)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  30716.0 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  30716.0 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  30716.0 s] [SLEEP] deep sleep 900 s
+[  31616.0 s] 
+[  31616.0 s] [BOOT] #36 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  31616.0 s] [BOOT] pumps OFF verified
+[  31616.0 s] [CYCLE] 36
+[  31616.3 s] [SENS] moisture 58.1 (raw 1970)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  31619.3 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  31619.3 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  31619.3 s] [SLEEP] deep sleep 900 s
+[  32519.3 s] 
+[  32519.3 s] [BOOT] #37 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  32519.3 s] [BOOT] pumps OFF verified
+[  32519.3 s] [CYCLE] 37
+[  32519.7 s] [SENS] moisture 58.0 (raw 1972)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  32522.6 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  32522.6 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  32522.6 s] [SLEEP] deep sleep 900 s
+[  33422.6 s] 
+[  33422.6 s] [BOOT] #38 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  33422.6 s] [BOOT] pumps OFF verified
+[  33422.6 s] [CYCLE] 38
+[  33423.0 s] [SENS] moisture 58.1 (raw 1971)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  33425.9 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  33425.9 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  33425.9 s] [SLEEP] deep sleep 900 s
+[  34325.9 s] 
+[  34325.9 s] [BOOT] #39 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  34325.9 s] [BOOT] pumps OFF verified
+[  34325.9 s] [CYCLE] 39
+[  34326.3 s] [SENS] moisture 57.8 (raw 1975)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  34329.2 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  34329.2 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  34329.2 s] [SLEEP] deep sleep 900 s
+[  35229.2 s] 
+[  35229.2 s] [BOOT] #40 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  35229.2 s] [BOOT] pumps OFF verified
+[  35229.2 s] [CYCLE] 40
+[  35229.6 s] [SENS] moisture 57.6 (raw 1979)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  35232.6 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  35232.6 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  35232.6 s] [SLEEP] deep sleep 900 s
+[  36132.6 s] 
+[  36132.6 s] [BOOT] #41 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  36132.6 s] [BOOT] pumps OFF verified
+[  36132.6 s] [CYCLE] 41
+[  36132.9 s] [SENS] moisture 57.8 (raw 1975)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  36135.9 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  36135.9 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  36135.9 s] [SLEEP] deep sleep 900 s
+[  37035.9 s] 
+[  37035.9 s] [BOOT] #42 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  37035.9 s] [BOOT] pumps OFF verified
+[  37035.9 s] [CYCLE] 42
+[  37036.2 s] [SENS] moisture 57.6 (raw 1978)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  37039.2 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  37039.2 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  37039.2 s] [SLEEP] deep sleep 900 s
+[  37939.2 s] 
+[  37939.2 s] [BOOT] #43 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  37939.2 s] [BOOT] pumps OFF verified
+[  37939.2 s] [CYCLE] 43
+[  37939.5 s] [SENS] moisture 57.4 (raw 1981)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  37942.5 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  37942.5 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  37942.5 s] [SLEEP] deep sleep 900 s
+[  38842.5 s] 
+[  38842.5 s] [BOOT] #44 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  38842.5 s] [BOOT] pumps OFF verified
+[  38842.5 s] [CYCLE] 44
+[  38842.9 s] [SENS] moisture 57.2 (raw 1985)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  38845.8 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  38845.8 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  38845.8 s] [SLEEP] deep sleep 900 s
+[  39745.8 s] 
+[  39745.8 s] [BOOT] #45 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  39745.8 s] [BOOT] pumps OFF verified
+[  39745.8 s] [CYCLE] 45
+[  39746.2 s] [SENS] moisture 57.2 (raw 1985)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  39749.1 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  39749.1 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  39749.1 s] [SLEEP] deep sleep 900 s
+[  40649.1 s] 
+[  40649.1 s] [BOOT] #46 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  40649.1 s] [BOOT] pumps OFF verified
+[  40649.1 s] [CYCLE] 46
+[  40649.5 s] [SENS] moisture 56.9 (raw 1989)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  40652.4 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  40652.4 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  40652.4 s] [SLEEP] deep sleep 900 s
+[  41552.4 s] 
+[  41552.4 s] [BOOT] #47 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  41552.4 s] [BOOT] pumps OFF verified
+[  41552.4 s] [CYCLE] 47
+[  41552.8 s] [SENS] moisture 56.9 (raw 1989)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  41555.8 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  41555.8 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  41555.8 s] [SLEEP] deep sleep 900 s
+[  42455.8 s] 
+[  42455.8 s] [BOOT] #48 fw 0.4.5 reset=deep_sleep_wake water_pump=OFF nutrient_pump=OFF
+[  42455.8 s] [BOOT] pumps OFF verified
+[  42455.8 s] [CYCLE] 48
+[  42456.1 s] [SENS] moisture 56.7 (raw 1993)  air n/a  light n/a  battery 3.95 V (ina219)  60.0 mA  reservoir OK
+[  42459.1 s] [MQTT] published to plants/pot01/ (listened 1500 ms)
+[  42459.1 s] [POWER] awake 3314 ms (measured 3212 ms, light sleep 0 ms): avg 60.0 mA, max 60.0 mA, 0.054 mAh
+[  42459.1 s] [SLEEP] deep sleep 900 s

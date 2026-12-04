@@ -1,0 +1,31 @@
+Firmware v0.4.4 on the rebuilt PC test harness (the original harness source was not kept), shipping settings (SIMULATION 0 code path: 2 s pulse, 20 mL/s, 400 mL cap, 900 s lockout, 15 min wake, ALLOW_SIM_BATT 0, DHT11) (Dec 2).
+
+Test 1: shipping settings are in effect (2 s pulse, 20 mL/s, 400 mL cap, 900 s lockout, 15 min wake)
+  PASS: wake sleep 900 s; pulse 2000 ms; soak between pulses 60032 ms; 4 pulses x 40 mL; lockout set to 900 s after watering; ALLOW_SIM_BATT 0
+Test 2: (a) 900 s lockout vs 900 s wake interval: does the lockout ever block a watering
+  PASS: wake 1: pulses 0, lockout_s_left 0, paused-by-lockout no, water_ml_today 0, alerts 0
+        wake 2: pulses 0, lockout_s_left 0, paused-by-lockout no, water_ml_today 0, alerts 0
+        wake 3: pulses 4, lockout_s_left 900, paused-by-lockout no, water_ml_today 160, alerts 0
+        wake 4: pulses 4, lockout_s_left 900, paused-by-lockout no, water_ml_today 320, alerts 0
+        wake 5: pulses 0, lockout_s_left 0, paused-by-lockout no, water_ml_today 320, alerts 0
+        wake 6: pulses 0, lockout_s_left 0, paused-by-lockout no, water_ml_today 320, alerts 0
+        wake 7: pulses 0, lockout_s_left 0, paused-by-lockout no, water_ml_today 320, alerts 0
+        RESULT (a): the 900 s lockout blocked 0 of 7 wakes; 2 wakes watered; at every later wake lockout_s_left was already 0 (runCycle subtracts the 900 s slept: 900 > 900 is false)
+Test 3: (a) control: 10 min wake interval, lockout 900 s
+  PASS: control with a 10 min wake interval: lockout blocked 1 wakes (sleep 600 s), so the check can see a block
+Test 4: (a) after a brown-out the lockout restarts at the full 900 s
+  PASS: brown-out reset: guard restore sets lockout 900 s (log line seen; lockout_s_left in the first state message 900); the dry count restarts at 0 as well
+        first watering after the reset came on wake 3 after it (3 new dry readings needed); wakes held by the lockout: 0. The first wake after the reset is held, but by then only 1 dry reading exists, and 900 s later the lockout has expired
+Test 5: (b) pump pin stuck HIGH at boot: does water_ml_today still increase while pumps are inhibited
+  FAIL: wake 1: pumps_inhibited true, water_ml_today 0, fault_no_rise false, telemetry watered_ml 0, pump_ms 0, alerts [boot_fault:pump_pin_high ]
+        wake 2: pumps_inhibited true, water_ml_today 0, fault_no_rise false, telemetry watered_ml 0, pump_ms 0, alerts [boot_fault:pump_pin_high ]
+        wake 3: pumps_inhibited true, water_ml_today 160, fault_no_rise true, telemetry watered_ml 160, pump_ms 0, alerts [boot_fault:pump_pin_high no_rise ]
+        wake 4: pumps_inhibited true, water_ml_today 160, fault_no_rise true, telemetry watered_ml 0, pump_ms 0, alerts [boot_fault:pump_pin_high ]
+        wake 5: pumps_inhibited true, water_ml_today 160, fault_no_rise true, telemetry watered_ml 0, pump_ms 0, alerts [boot_fault:pump_pin_high ]
+        wake 6: pumps_inhibited true, water_ml_today 160, fault_no_rise true, telemetry watered_ml 0, pump_ms 0, alerts [boot_fault:pump_pin_high ]
+        wake 7: pumps_inhibited true, water_ml_today 160, fault_no_rise true, telemetry watered_ml 0, pump_ms 0, alerts [boot_fault:pump_pin_high ]
+        wake 8: pumps_inhibited true, water_ml_today 160, fault_no_rise true, telemetry watered_ml 0, pump_ms 0, alerts [boot_fault:pump_pin_high ]
+        RESULT (b): firmware wrote HIGH to the pump pin 0 times, yet water_ml_today reached 160 mL (cap 400)
+        after the pin is fixed (6 more wakes): pump pulses 0, fault_no_rise true, water_ml_today 160; blocked-by-no_rise log lines: 6
+      failed check: water_ml_today rose to 160 mL while the pump was inhibited and never driven
+RESULT: 4 of 5 tests passed, 1 FAILED (test 5)
