@@ -1,0 +1,69 @@
+# =============================================================================
+# Solar Tracker Pi BLE Gateway & WebRTC Camera Configuration
+# Supports: Raspberry Pi Zero 2 W, Raspberry Pi 4, Raspberry Pi 5
+# Cameras:  Camera Module 3 (IMX708), HQ (IMX477), v2 (IMX219), v1 (OV5647),
+#           Global Shutter (IMX296), and USB V4L2 fallback
+# Target MCU: Arduino Nano 33 BLE Sense Rev2 ("SolarTracker-MCU")
+# =============================================================================
+
+camera:
+  enabled: true
+  # "auto" detects installed CSI sensor (IMX708 v3, IMX477 HQ, IMX219 v2, OV5647 v1, IMX296 GS)
+  # Can also be forced to: "v3", "hq", "v2", "v1", "gs", "usb", or "mock"
+  model: "auto"
+  stream:
+    # Zero 2 W Camera Module 3 baseline settings (also optimal for Pi 4 and Pi 5)
+    width: 1280
+    height: 720
+    fps: 30
+    fallback_width: 640
+    fallback_height: 480
+    cpu_threshold: 85  # % — triggers fallback
+  still:
+    # Automatically clamped to sensor max resolution for older cameras (e.g. v1/v2)
+    resolutions:
+      2k: [2592, 1944]
+      4k: [4608, 2592]
+    format: jpeg
+    quality: 95
+
+ble:
+  # Device broadcast name set in BLEComm.cpp
+  device_name: "SolarTracker-MCU"
+
+  # Custom 128-bit UUIDs defined in BLEComm.cpp / BLEComm.h
+  service_uuid: "19b10000-e8f2-537e-4f6c-d104768a1214"
+  char_telemetry_uuid: "19b10001-e8f2-537e-4f6c-d104768a1214"
+  char_control_uuid: "19b10002-e8f2-537e-4f6c-d104768a1214"
+  char_timesync_uuid: "19b10003-e8f2-537e-4f6c-d104768a1214"
+  char_spectrum_uuid: "19b10004-e8f2-537e-4f6c-d104768a1214"
+
+  # Scan & connection intervals (seconds)
+  scan_timeout: 10.0
+  reconnect_interval: 5.0
+
+  # RTC Synchronization: Sync Pi local/NTP system time to MCU DS3231/DS1302
+  auto_sync_rtc: true
+  rtc_sync_interval_sec: 3600  # Re-sync every hour
+
+logging:
+  enabled: true
+  log_level: "INFO"            # DEBUG, INFO, WARNING, ERROR
+  csv_telemetry_enabled: true
+  csv_telemetry_path: "logs/telemetry.csv"
+  csv_spectrum_enabled: true
+  csv_spectrum_path: "logs/spectrum.csv"
+  # Rolling retention: 1-day (24h) limit + 6h grace buffer (30h max before auto-removing old rows)
+  retention_hours: 24.0
+  grace_buffer_hours: 6.0
+  prune_check_interval_sec: 300.0
+
+signaling:
+  host: "0.0.0.0"
+  port: 8080
+
+ice:
+  stun_servers:
+    - "stun:stun.l.google.com:19302"
+    - "stun:stun1.l.google.com:19302"
+  turn_servers: []

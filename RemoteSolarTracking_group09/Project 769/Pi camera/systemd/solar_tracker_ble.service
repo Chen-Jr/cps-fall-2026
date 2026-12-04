@@ -1,0 +1,16 @@
+[Unit]
+Description=Solar Tracker Pi 4 BLE Gateway Service
+After=network.target bluetooth.target
+Requires=bluetooth.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/solar_tracker
+ExecStart=/home/pi/solar_tracker/venv/bin/python3 main.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

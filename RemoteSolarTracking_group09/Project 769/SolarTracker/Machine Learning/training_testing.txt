@@ -1,0 +1,101 @@
+import tensorflow as tf
+from tensorflow.keras import Model
+from tensorflow.keras.layers import (Input, Dense, Dropout, Reshape, Flatten,
+Cropping1D, BatchNormalization, Concatenate,
+Conv1D, MaxPooling1D)
+from tensorflow.keras.optimizers.legacy import Adam
+EPOCHS = args.epochs or 100
+LEARNING_RATE = args.learning_rate or 0.001
+ENSURE_DETERMINISM = args.ensure_determinism
+BATCH_SIZE = args.batch_size or 32
+if not ENSURE_DETERMINISM:
+train_dataset = train_dataset.shuffle(buffer_size=BATCH_SIZE * 4)
+train_dataset_batch = train_dataset.batch(BATCH_SIZE, drop_remainder=False)
+validation_dataset_batch = validation_dataset.batch(BATCH_SIZE, drop_remainder=False)
+N_FEATURES = 28 # columns in the CSV
+BRANCH_DROPOUT = 0.1
+def slice_cols(x, name, start, end):
+return Cropping1D(cropping=(start, N_FEATURES - end), name=f"{name}_slice")(x)
+---- Branch A: small dense ----
+A_CONV_LAYERS = 2 # set to 1 or 2
+def branch_a(x):
+# RGB are ordered neighbours, so a conv makes sense there
+rgb = slice_cols(x, "A_rgb", 0, 3) # shape (3, 1)
+rgb = BatchNormalization(name="A_rgb_norm")(rgb)
+rgb = Conv1D(8, kernel_size=2, padding="same", activation="relu", name="A_conv1")(rgb)
+rgb = Dropout(BRANCH_DROPOUT, name="A_conv1_drop")(rgb)
+if A_CONV_LAYERS >= 2:
+rgb = Conv1D(16, kernel_size=2, padding="same", activation="relu", name="A_conv2")(rgb)
+rgb = Flatten(name="A_rgb_flat")(rgb)
+# clear and lux are not colour neighbours, so they get a dense path
+cl = Flatten(name="A_cl_flat")(slice_cols(x, "A_cl", 3, 5))
+cl = BatchNormalization(name="A_cl_norm")(cl)
+cl = Dense(8, activation="relu", name="A_cl_d1")(cl)
+b = Concatenate(name="A_merge")([rgb, cl])
+b = Dense(8, activation="relu", name="A_embed")(b)
+return b
+---- Branch B: Conv1D on the 12 spectral channels + dense on the 5 extras ----
+B_CONVS = [(8, 7), (32, 4), (22, 3)] # (filters, kernel) for each Conv1D
+B_POOL_AFTER = 4 # MaxPool(2) after this conv (1-based); 0 = no pooling
+B_SCALE = "perch" # "perch" = per-wavelength scaling | "shared"
+B_EXTRA_UNITS = 20 # width of the dense path for the 5 extra columns
+DROP2 = 0.15 # second dropout, after conv2 (and its pool); 0 = off
+USE_PW = True # kernel-1 mixing layer after the last conv
+def branch_b(x):
+spec = slice_cols(x, "B_spec", 5, 17) # (12, 1)
+if B_SCALE == "perch":
+spec = Flatten(name="B_spec_pre")(spec)
+spec = BatchNormalization(name="B_spec_norm")(spec) # one mean/var per wavelength
+spec = Reshape((12, 1), name="B_spec_back")(spec)
+else:
+spec = BatchNormalization(name="B_spec_norm")(spec) # one mean/var for all 12
+s = spec
+for i, (filters, kernel) in enumerate(B_CONVS, start=1):
+s = Conv1D(filters, kernel, padding="same", activation="relu", name=f"B_conv{i}")(s)
+if i == 1:
+s = Dropout(BRANCH_DROPOUT, name="B_conv1_drop")(s)
+if i == B_POOL_AFTER:
+s = MaxPooling1D(2, name="B_pool")(s)
+if i == 2 and DROP2 > 0:
+s = Dropout(DROP2, name="B_conv2_drop")(s)
+if USE_PW:
+s = Conv1D(8, 1, activation="relu", name="B_pw")(s)
+s = Flatten(name="B_spec_flat")(s)
+# extras: clear_tl, clear_br, gain, sat, flicker
+e = Flatten(name="B_extra_flat")(slice_cols(x, "B_extra", 17, 22))
+e = BatchNormalization(name="B_extra_norm")(e)
+e = Dense(B_EXTRA_UNITS, activation="relu", name="B_extra_d1")(e)
+b = Concatenate(name="B_merge")([s, e])
+return Dense(16, activation="relu", name="B_embed")(b)
+---- Branch C: wider dense ----
+def branch_c(x):
+b = Flatten(name="C_flat")(slice_cols(x, "C", 22, 26))
+b = BatchNormalization(name="C_norm")(b)
+b = Dense(24, activation="relu", name="C_d1")(b)
+b = Dropout(BRANCH_DROPOUT, name="C_drop")(b)
+b = Dense(8, activation="relu", name="C_embed")(b)
+return b
+---- Branch D: tiny (only one dense layer, so dropout goes after it) ----
+def branch_d(x):
+b = Flatten(name="D_flat")(slice_cols(x, "D", 26, 28))
+b = BatchNormalization(name="D_norm")(b)
+b = Dense(4, activation="relu", name="D_embed")(b)
+b = Dropout(BRANCH_DROPOUT, name="D_drop")(b)
+return b
+---- Model ----
+inputs = Input(shape=(input_length,), name="all_features")
+x = Reshape((N_FEATURES, 1), name="to_columns")(inputs)
+a, b, c, d = branch_a(x), branch_b(x), branch_c(x), branch_d(x)
+fused = Concatenate(name="fusion")([a, b, c, d])
+fused = Dense(32, activation="relu", name="fusion_d1")(fused)
+fused = Dropout(0.2, name="fusion_drop")(fused)
+outputs = Dense(classes, activation="softmax", name="lighting_state")(fused)
+model = Model(inputs=inputs, outputs=outputs)
+model.summary()
+---- Training ----
+opt = Adam(learning_rate=LEARNING_RATE, beta_1=0.9, beta_2=0.999)
+callbacks.append(BatchLoggerCallback(BATCH_SIZE, train_sample_count, epochs=EPOCHS,
+ensure_determinism=ENSURE_DETERMINISM))
+model.compile(loss="categorical_crossentropy", optimizer=opt, metrics=["accuracy"])
+model.fit(train_dataset_batch, epochs=EPOCHS, validation_data=validation_dataset_batch,
+verbose=2, callbacks=callbacks)

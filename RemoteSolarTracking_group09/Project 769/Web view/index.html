@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 769 — PC Web View Console (Pi Camera WebRTC + Nano 33 BLE Telemetry)</title>
+    <style>
+        :root {
+            --bg-dark: #CCCB8F;
+            --bg-panel: #F7E4C0;
+            --bg-card: #CFB18C;
+            --bg-input: #FAECCC;
+            --bg-level4: #5E8D8D;
+            --border: #B5B35C;
+            --panel-edge: #B5B35C;
+            --border-light: #B5B35C;
+            --text-main: #2A261F;
+            --text-muted: #524B3E;
+            --accent: #4F7CAC;
+            --accent-hover: #416892;
+            --success: #588157;
+            --warning: #B97A3E;
+            --danger: #B5564E;
+            --purple: #7A6389;
+            --cyan: #5E8D8D;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* =====================================================================
+           1. TOP BAR: Pi Connection (Host/IP), RTC Setup, Mode & System Controls
+           ===================================================================== */
+        .topbar {
+            background: var(--bg-panel);
+            border-bottom: 1.5px solid var(--panel-edge);
+            padding: 10px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+
+        .topbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .brand-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #242019;
+            letter-spacing: 0.2px;
+            margin-right: 4px;
+        }
+
+        .ctrl-cluster {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-card);
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .cluster-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-right: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .cluster-sep {
+            display: inline-flex;
+            align-items: center;
+            margin: 0 3px 0 5px;
+            padding-left: 8px;
+            border-left: 1.5px solid var(--border);
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-weight: 600;
+            background: var(--bg-level4);
+            border: 1px solid var(--border-light);
+            color: #f9fafb;
+        }
+        .badge.ok { background: rgba(5, 150, 105, 0.18); border-color: #059669; color: #065f46; }
+        .badge.warn { background: rgba(217, 119, 6, 0.20); border-color: #b45309; color: #78350f; }
+        .badge.err { background: rgba(220, 38, 38, 0.18); border-color: #dc2626; color: #991b1b; }
+
+        button {
+            background: var(--accent);
+            color: #F7F5EE;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            padding: 6px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12.5px;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        button:hover { background: var(--accent-hover); }
+        button:disabled { opacity: 0.45; cursor: not-allowed; }
+        button.sm { padding: 4px 9px; font-size: 11.5px; }
+        button.secondary { background: #5E8D8D; border-color: #4D7676; color: #F7F5EE; }
+        button.secondary:hover { background: #4E7878; }
+        button.success { background: #588157; border-color: #496B48; }
+        button.success:hover { background: #496B48; }
+        button.warning { background: #B97A3E; border-color: #9E6632; }
+        button.warning:hover { background: #9E6632; }
+        button.danger { background: #B5564E; border-color: #9B463F; }
+        button.danger:hover { background: #9B463F; }
+        button.purple { background: #7A6389; border-color: #665173; }
+        button.purple:hover { background: #665173; }
+        button.active-toggle {
+            background: var(--accent);
+            border-color: #789EC4;
+            box-shadow: 0 0 0 2px rgba(79, 124, 172, 0.30);
+        }
+
+        input, select {
+            background: #50574C;
+            color: #f9fafb;
+            border: 1px solid var(--border-light);
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        }
+        select { background: #5E8D8D; }
+        select option { background: #3d6363; color: #f9fafb; }
+        select.sm-select { padding: 2px 6px; font-size: 11px; }
+        input[type="number"] { width: 54px; }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            height: 8px;
+            margin: 5px 0;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid #F7F5EE;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+            cursor: pointer;
+        }
+        input[type="range"]::-moz-range-track {
+            height: 8px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid #F7F5EE;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+            cursor: pointer;
+        }
+
+        .live-dot {
+            font-size: 17px;
+            line-height: 1;
+            margin: 0 1px;
+            transition: color 0.2s ease;
+        }
+        .live-dot.online { color: #588157; }
+        .live-dot.offline { color: #B5564E; }
+
+        /* =====================================================================
+           2. MAIN 2x2 WORKSPACE GRID:
+              Row 1: Camera Stream  |  Fixed-Path & 3-Singularity Trajectory
+              Row 2: Live Telemetry |  Telemetry Analytics & Distribution Viewer
+           ===================================================================== */
+        .workspace {
+            display: grid;
+            grid-template-columns: 1.08fr 1.22fr;
+            gap: 14px;
+            padding: 14px 16px;
+            flex: 1;
+            min-height: 0;
+            align-items: stretch;
+        }
+
+        @media (max-width: 1180px) {
+            .workspace { grid-template-columns: 1fr; }
+        }
+
+        .panel {
+            background: var(--bg-panel);
+            border: 1.5px solid var(--panel-edge);
+            border-radius: 8px;
+            padding: 13px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .panel-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .panel-title {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+            color: #242019;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        /* Left Pane: Video Stream & Camera Controls */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            background: #05070a;
+            border-radius: 7px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            aspect-ratio: 16 / 9;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: #000;
+        }
+
+        #videoFallbackCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: none;
+        }
+
+        .video-hud {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 11px;
+        }
+
+        .hud-pill {
+            background: rgba(15, 17, 23, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e5e7eb;
+            padding: 3px 8px;
+            border-radius: 4px;
+            backdrop-filter: blur(4px);
+        }
+
+        .cam-controls-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        @media (max-width: 680px) {
+            .cam-controls-grid { grid-template-columns: 1fr; }
+        }
+
+        .cam-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 7px;
+            font-size: 12px;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .cam-box-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            min-height: 24px;
+        }
+
+        /* Solar Panel Control (Left: Larger Sky-Dome + Control Box | Right: 2-Page Servo / Trajectory Box) */
+        .demo-layout {
+            display: grid;
+            grid-template-columns: 1.02fr 0.98fr;
+            gap: 12px;
+            align-items: stretch;
+            flex: 1;
+        }
+
+        @media (max-width: 760px) {
+            .demo-layout { grid-template-columns: 1fr; }
+        }
+
+        .solar-left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .skydome-wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 6px;
+        }
+
+        #demoPathCanvas {
+            width: 100%;
+            max-width: 335px;
+            aspect-ratio: 1 / 1;
+            height: auto;
+            display: block;
+        }
+
+        .sub-panel-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 9px 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .sub-box-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(181, 179, 92, 0.55);
+            padding-bottom: 6px;
+        }
+
+        .servo-page {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            justify-content: flex-start;
+            flex: 1;
+        }
+
+        .servo-ctrl-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 8px 10px;
+        }
+
+        .servo-row-lbl {
+            width: 100%;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 1px;
+        }
+
+        .wp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 10px;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .wp-item {
+            background: var(--bg-input);
+            padding: 5px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(181, 179, 92, 0.5);
+            border-left: 4px solid #4b5563;
+            transition: all 0.2s;
+            line-height: 1.28;
+        }
+        .wp-item.active {
+            border-left-color: #b45309;
+            background: rgba(217, 119, 6, 0.22);
+            color: #5c2808;
+            font-weight: 600;
+        }
+
+        /* Right Pane: Interactive Multi-Chart Telemetry Switcher */
+        .chart-header-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-card);
+            padding: 4px 6px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .switch-group {
+            display: inline-flex;
+            background: var(--bg-input);
+            padding: 3px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            gap: 3px;
+            flex-wrap: wrap;
+        }
+
+        .switch-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .switch-btn:hover { color: #1f1c16; background: rgba(0, 0, 0, 0.07); }
+        .switch-btn.active {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        .chart-canvas-wrap {
+            position: relative;
+            width: 100%;
+            height: 275px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        #telemetryChartCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .stats-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .stats-controls-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 6px;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 11px;
+        }
+
+        @media (max-width: 900px) {
+            .stats-strip { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .stat-pill {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 4px 6px;
+            text-align: center;
+        }
+        .stat-pill .lbl { color: var(--text-muted); font-size: 10px; display: block; }
+        .stat-pill .val { color: #0f4c81; font-weight: 700; }
+
+        /* Live Telemetry Cards & ML Bars */
+        .telemetry-subgrid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 800px) {
+            .telemetry-subgrid { grid-template-columns: 1fr; }
+        }
+
+        .kv-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 12px;
+        }
+
+        .kv-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 5px 8px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .kv-val { color: #0f4c81; font-weight: 700; }
+
+        .ml-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 11.5px;
+        }
+
+        .ml-row {
+            display: grid;
+            grid-template-columns: 105px 1fr 48px;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ml-track {
+            height: 8px;
+            background: var(--bg-level4);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .ml-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.2s ease;
+            border-radius: 999px;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 11px;
+        }
+
+        .spec-cell {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 4px 5px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        /* =====================================================================
+           3. BOTTOM BAR: Event Console Log & Local PC File Save Manager
+           ===================================================================== */
+        .bottombar {
+            background: var(--bg-panel);
+            border-top: 1.5px solid var(--panel-edge);
+            padding: 10px 16px;
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 14px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 1024px) {
+            .bottombar { grid-template-columns: 1fr; }
+        }
+
+        .bottom-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 9px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        input[type="checkbox"] {
+            accent-color: var(--bg-select);
+            cursor: pointer;
+        }
+
+        .logs {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            padding: 8px 10px;
+            height: 105px;
+            overflow-y: auto;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 11.5px;
+            border-radius: 5px;
+            line-height: 1.45;
+            scrollbar-width: thin;
+            scrollbar-color: var(--bg-select) var(--bg-card);
+        }
+
+        .logs::-webkit-scrollbar,
+        *::-webkit-scrollbar {
+            width: 9px;
+            height: 9px;
+        }
+
+        .logs::-webkit-scrollbar-track,
+        *::-webkit-scrollbar-track {
+            background: var(--bg-card);
+            border-left: 1px solid var(--border);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .logs::-webkit-scrollbar-thumb,
+        *::-webkit-scrollbar-thumb {
+            background: var(--bg-select);
+            border-radius: 999px;
+            border: 2px solid var(--bg-card);
+        }
+
+        .logs::-webkit-scrollbar-thumb:hover,
+        *::-webkit-scrollbar-thumb:hover {
+            background: #4d7777;
+        }
+
+        .logs::-webkit-scrollbar-button,
+        *::-webkit-scrollbar-button {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
+        .log-line { margin-bottom: 2px; color: var(--text-main); }
+        .log-ts { color: #6b6252; }
+        .log-cmd { color: #1d4ed8; }
+        .log-warn { color: #92400e; }
+        .log-err { color: #b91c1c; }
+        .log-ok { color: #065f46; }
+
+        .save-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         1. TOP BAR: Pi Host Connection, Phase 11 Demo, RTC Setup & Servo Controls
+         ===================================================================== -->
+    <header class="topbar">
+        <!-- Top Connection & Status Bar -->
+        <div class="topbar-row">
+            <div class="brand-group">
+                <span class="brand-title">☀ Project 769 PC Web View</span>
+                <label style="font-size:11.5px; color:var(--text-muted); display:flex; align-items:center; gap:4px;">
+                    Pi Host:
+                    <input type="text" id="piHostInput" value="raspberrypi.local:8080" placeholder="192.168.1.x:8080" style="width:155px;" title="Raspberry Pi IP or hostname:port running Pi camera service">
+                </label>
+                <button id="startBtn" class="sm">🔌 Connect</button>
+                <button id="autoFindPiBtn" class="secondary sm" title="Auto-search open localhost / LAN addresses if default is unavailable">🔍 Search</button>
+                <button id="restartBleBtn" class="secondary sm" title="Tell Pi to scan BLE for Nano 33 BLE Sense">↻ Scan BLE</button>
+                <span id="rtcConnBadge" class="badge err">WebRTC: Offline</span>
+                <span id="bleBadge" class="badge err">BLE: Offline</span>
+                <span id="demoStatusBadge" class="badge">Mode: --</span>
+            </div>
+        </div>
+
+        <!-- Compact Line 2: RTC Setup (Left) & Diagnostics (Right) -->
+        <div class="topbar-row">
+            <div class="ctrl-cluster">
+                <span class="cluster-label">🕒 RTC Setup</span>
+                <button id="syncNowRtcBtn" class="secondary sm">Sync PC</button>
+                <input type="datetime-local" id="rtcDatetimeInput" step="1">
+                <button id="setCustomRtcBtn" class="sm">Update</button>
+                <span id="rtcStatusMsg" style="font-family:monospace; font-size:11.5px; color:#991b1b; font-weight:700;">MCU Offline</span>
+            </div>
+
+            <div class="ctrl-cluster">
+                <span class="cluster-label">🔧 Diagnostics</span>
+                <button id="calImuBtn" class="secondary sm">Calibrate IMU</button>
+                <button id="recoverI2cBtn" class="secondary sm">Recover I2C</button>
+                <button id="runHomingBtn" class="secondary sm" title="Phase 9b Step 5: Safe 2.5° tilt gear probe & compass homing">⌂ Homing</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. MAIN 2x2 WORKSPACE GRID:
+            Row 1: Camera Stream  |  Fixed-Path & 3-Singularity Trajectory
+            Row 2: Live Telemetry |  Telemetry Analytics & Distribution Viewer
+         ===================================================================== -->
+    <main class="workspace">
+
+        <!-- Panel 1 (Top-Left): Pi Camera Live WebRTC Stream & Controls -->
+        <div class="panel">
+            <div class="panel-header" style="justify-content:flex-start; gap:6px;">
+                <h3 class="panel-title" style="margin-right:4px; gap:4px;">📷<span id="camLiveDot" class="live-dot offline" title="Camera Stream Offline">•</span> Live</h3>
+                <button id="captureBtn" class="success sm">📸 Camera Capture</button>
+                <button id="snapshotVideoBtn" class="secondary sm">🖼 Screen Snapshot</button>
+                <button id="restartCamBtn" class="secondary sm">↻ Restart Cam</button>
+                <button id="resetCamBtn" class="secondary sm" style="margin-left:auto;">Reset</button>
+            </div>
+
+            <div class="video-wrapper">
+                <video id="video" autoplay playsinline muted></video>
+                <canvas id="videoFallbackCanvas" width="640" height="360"></canvas>
+                <div class="video-hud">
+                    <span id="hudCamInfo" class="hud-pill">Stream: Standby</span>
+                    <span id="hudTrackerPose" class="hud-pill">Pan: --° | Tilt: --° | Sun: --°/--°</span>
+                </div>
+            </div>
+
+            <!-- Compact Camera & Optics Controls (3 Horizontal Boxes) -->
+            <div class="cam-controls-grid">
+                <div class="cam-box">
+                    <div class="cam-box-title">
+                        <span>Focus</span>
+                        <select id="camFocusMode" class="sm-select">
+                            <option value="auto">Auto</option>
+                            <option value="manual">Manual</option>
+                        </select>
+                    </div>
+                    <input type="range" id="camLensSlider" min="0" max="10" step="0.2" value="1.0">
+                </div>
+
+                <div class="cam-box">
+                    <div class="cam-box-title">
+                        <span>Digital Zoom</span>
+                        <span id="lblZoomVal">1.0x</span>
+                    </div>
+                    <input type="range" id="camZoomSlider" min="1.0" max="4.0" step="0.1" value="1.0">
+                </div>
+
+                <div class="cam-box">
+                    <div class="cam-box-title">
+                        <span>Orientation</span>
+                    </div>
+                    <select id="camRotSelect" style="width:100%;">
+                        <option value="0">0° (Normal)</option>
+                        <option value="90">90° Rotate</option>
+                        <option value="180">180° Rotate</option>
+                        <option value="270">270° Rotate</option>
+                        <option value="hflip">Flip Horizontal</option>
+                        <option value="vflip">Flip Vertical</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 2 (Top-Right): Solar Panel Control (Left: Larger Sky-Dome + Control | Right: 2-Page Servo / Trajectory) -->
+        <div class="panel">
+            <div class="panel-header">
+                <h3 class="panel-title">🧭 Solar Panel Control</h3>
+                <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;">Sequenced: Servo 1 → Servo 2</span>
+            </div>
+
+            <div class="demo-layout">
+                <!-- Left Column: Larger Moving Sky-Dome Image on Top + Control Box at Bottom -->
+                <div class="solar-left-col">
+                    <div class="skydome-wrap">
+                        <canvas id="demoPathCanvas" width="380" height="380"></canvas>
+                    </div>
+
+                    <div class="sub-panel-box">
+                        <div class="sub-box-header">
+                            <span class="cluster-label">⚙ Control</span>
+                            <select id="trackerModeSelect" class="sm-select" style="padding:3px 7px; font-size:11px;" title="Select Tracking Mode (applies automatically)">
+                                <option value="HYBRID">HYBRID (Astro+IMU+ML)</option>
+                                <option value="ASTRONOMICAL">ASTRONOMICAL</option>
+                                <option value="MANUAL">MANUAL</option>
+                                <option value="PARKED_NIGHT">MAINTENANCE PARK (Hold)</option>
+                            </select>
+                        </div>
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                            <button id="maintParkBtn" class="danger sm" title="Stop tracking and hold panel in Maintenance Park until you resume">🛠 Park</button>
+                            <button id="demoToggleBtn" class="warning sm" title="Start or Stop Phase 11 Fixed-Path Demo (switches right box to Trajectory demo)">▶ Start Demo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Full-Height 2-Page Servo Control (Page 1) & Trajectory Demo (Page 2) -->
+                <div class="sub-panel-box">
+                    <div class="sub-box-header">
+                        <span id="servoBoxTitle" class="cluster-label">🎯 Servo Control</span>
+                        <div class="switch-group" style="padding:2px;">
+                            <button type="button" id="servoPage1Btn" class="switch-btn active" style="padding:3px 8px; font-size:11px;">Servo Control</button>
+                            <button type="button" id="servoPage2Btn" class="switch-btn" style="padding:3px 8px; font-size:11px;">Trajectory demo</button>
+                        </div>
+                    </div>
+
+                    <!-- Page 1: Manual Angles & Servo Hardware Config -->
+                    <div id="servoPage1" class="servo-page">
+                        <div class="servo-ctrl-row">
+                            <span class="servo-row-lbl">Manual Pose</span>
+                            <label style="font-size:12px; display:inline-flex; align-items:center; gap:4px;">Pan° <input type="number" id="manualPanInput" min="0" max="180" step="1" value="90"></label>
+                            <label style="font-size:12px; display:inline-flex; align-items:center; gap:4px;">Tilt° <input type="number" id="manualTiltInput" min="0" max="180" step="1" value="45"></label>
+                            <button id="sendManualAnglesBtn" class="secondary sm">Set</button>
+                        </div>
+
+                        <div class="servo-ctrl-row">
+                            <span class="servo-row-lbl">Drive & Protection Config</span>
+                            <button id="yawModeToggleBtn" class="secondary sm" title="Switch between 360° (1:2 gear) and 180° (1:1 direct East..South..West + flip) yaw mode">🔄 Yaw 1:2</button>
+                            <button id="panDirToggleBtn" class="secondary sm" title="Reverse Pan servo CW/CCW direction">⇄ Pan Normal</button>
+                            <button id="stepHoldToggleBtn" class="secondary sm" title="Toggle Phase 9 Step-and-Hold">Hold ON</button>
+                            <button id="thermalToggleBtn" class="secondary sm" title="Toggle Thermal Derating Protection">Thermal Derate ON</button>
+                        </div>
+
+                        <div class="servo-ctrl-row" style="margin-top:auto; font-family:ui-monospace,Consolas,monospace; font-size:11.5px; justify-content:space-between;">
+                            <span class="servo-row-lbl">Live Kinematics Pose</span>
+                            <span>Pan/Tilt: <b id="servoLivePose" style="color:#0f4c81;">--° / --°</b></span>
+                            <span>Sun Az/El: <b id="servoLiveSun" style="color:#065f46;">--° / --°</b></span>
+                        </div>
+                    </div>
+
+                    <!-- Page 2: Fixed-Path & 3-Singularity Trajectory (WP1–WP5) -->
+                    <div id="servoPage2" class="servo-page" style="display:none;">
+                        <div class="wp-list">
+                            <div id="wp0" class="wp-item"><b>WP1 Morning East:</b> Az=100°, El=30° → Direct Branch 0 (S1=50°, S2=30°) → Sleep 15s</div>
+                            <div id="wp1" class="wp-item"><b>WP2 Singularity #3 (Zenith Keyhole):</b> Az=180°, El=89° → Clamped to 85° + DLS (S1=90°, S2=85°) → Sleep 15s</div>
+                            <div id="wp2" class="wp-item"><b>WP3 Singularity #1 (Dual-Branch Flip):</b> Az=10°, El=65° → Flips to Branch 1 (Yaw=190°/S1=95°, Tilt=115°) → Sleep 15s</div>
+                            <div id="wp3" class="wp-item"><b>WP4 Afternoon West:</b> Az=260°, El=25° → Normal Branch 0 (S1=130°, S2=25°) → Sleep 15s</div>
+                            <div id="wp4" class="wp-item"><b>WP5 Singularity #2 (Long-Way Night Reset):</b> Az=90° East, El=0° → Unwinds 260°→180°→90° (S1 130°→45°, S2=0°) → Sleep 60s</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 3 (Bottom-Left): Live Telemetry & Light Source Classification -->
+        <div class="panel">
+            <div class="panel-header">
+                <h3 class="panel-title">📡 Live Telemetry</h3>
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <button type="button" id="switchMcuBtn" class="secondary sm" title="Switch active MCU node (reserved for future BLE mesh network)">⇄ Switch MCU</button>
+                    <span id="valAlerts" class="badge ok">Alerts: OK</span>
+                </div>
+            </div>
+
+            <div class="telemetry-subgrid">
+                <!-- Left Sub-column: Key-Value Telemetry Readouts -->
+                <div class="kv-grid">
+                    <div class="kv-item"><span>Mode</span><span id="valMode" class="kv-val">--</span></div>
+                    <div class="kv-item"><span>MCU Uptime</span><span id="valTime" class="kv-val">--</span></div>
+                    <div class="kv-item"><span>Target Az / El</span><span id="valSun" class="kv-val">--</span></div>
+                    <div class="kv-item"><span>Panel T</span><span id="valTemp" class="kv-val">--</span></div>
+                    <div class="kv-item"><span>Servo Pan / Tilt</span><span id="valServo" class="kv-val">--</span></div>
+                    <div class="kv-item"><span>Battery</span><span id="valBatt" class="kv-val">--</span></div>
+                    <div class="kv-item"><span>IMU Pitch / Roll</span><span id="valImu" class="kv-val">--</span></div>
+                    <div class="kv-item"><span>Solar V</span><span id="valPv" class="kv-val">--</span></div>
+                    <div class="kv-item"><span>Ambient Lux</span><span id="valLux" class="kv-val">--</span></div>
+                    <div class="kv-item"><span>Solar A</span><span id="valPi" class="kv-val">--</span></div>
+                    <div class="kv-item"><span>ML predic</span><span id="valMlClass" class="kv-val" style="color:#92400e;">--</span></div>
+                    <div class="kv-item"><span>Solar P</span><span id="valPw" class="kv-val" style="color:#065f46;">--</span></div>
+                </div>
+
+                <!-- Right Sub-column: Light Source Probability Bars -->
+                <div class="cam-box" style="justify-content:center;">
+                    <div class="cam-box-title">
+                        <span>Light source</span>
+                        <span id="valMlConf" style="color:#92400e;">Conf: --%</span>
+                    </div>
+                    <div class="ml-bars">
+                        <div class="ml-row">
+                            <span style="color:#065f46; font-weight:600;">☀ Sun (Track)</span>
+                            <div class="ml-track"><div id="barMlSun" class="ml-fill" style="background:#10b981;"></div></div>
+                            <span id="valMlSun" style="text-align:right;">--%</span>
+                        </div>
+                        <div class="ml-row">
+                            <span style="color:#1e40af; font-weight:600;">☁ Overcast (Save)</span>
+                            <div class="ml-track"><div id="barMlOvercast" class="ml-fill" style="background:#3b82f6;"></div></div>
+                            <span id="valMlOvercast" style="text-align:right;">--%</span>
+                        </div>
+                        <div class="ml-row">
+                            <span style="color:#374151; font-weight:600;">🌑 No light</span>
+                            <div class="ml-track"><div id="barMlNoLight" class="ml-fill" style="background:#6b7280;"></div></div>
+                            <span id="valMlNoLight" style="text-align:right;">--%</span>
+                        </div>
+                        <div class="ml-row">
+                            <span style="color:#6b21a8; font-weight:600;">🏠 Indoor</span>
+                            <div class="ml-track"><div id="barMlIndoor" class="ml-fill" style="background:#a855f7;"></div></div>
+                            <span id="valMlIndoor" style="text-align:right;">--%</span>
+                        </div>
+                        <div class="ml-row">
+                            <span style="color:#92400e; font-weight:600;">💡 Artificial</span>
+                            <div class="ml-track"><div id="barMlArtif" class="ml-fill" style="background:#f59e0b;"></div></div>
+                            <span id="valMlArtif" style="text-align:right;">--%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 14-Channel AS7343 Spectral Compact Readout -->
+            <div style="border-top:1px solid var(--border); padding-top:8px; margin-top:auto;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <span style="font-size:12px; font-weight:700; color:var(--text-main);">🔬 AS7343 14-Channel Spectral Counts (Filtered)</span>
+                    <span id="specMeta" style="font-family:monospace; font-size:11.5px; color:#065f46; font-weight:600;">Waiting for spectral packet...</span>
+                </div>
+                <div id="specGrid" class="spec-grid"></div>
+            </div>
+        </div>
+
+        <!-- Panel 4 (Bottom-Right): Multi-Mode Statistical Telemetry Chart with Switch Buttons -->
+        <div class="panel">
+            <div class="panel-header" style="flex-direction:column; align-items:stretch; gap:7px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <h3 class="panel-title">📊 Telemetry Analytics & Distribution Viewer</h3>
+                    <button type="button" id="timeScaleCycleBtn" class="secondary sm" title="Left-click: 1h → 3h → 6h → 12h → 1d | Right-click: reverse (1d → 12h → 6h → 3h → 1h)" style="font-family:ui-monospace,Consolas,monospace; min-width:88px; text-align:center;">🕒 Scale: 1h</button>
+                </div>
+                <!-- Unified Same-Unit Group Dropdown + Chart Type Switch Panel -->
+                <div class="chart-header-controls" style="align-self:flex-start;">
+                    <select id="metricGroupSelect" title="Select Same-Unit Telemetry Plot Group">
+                        <option value="power_mw">⚡ Solar Power (mW)</option>
+                        <option value="voltage_v">🔋 Voltage (V)</option>
+                        <option value="current_ma">🔌 Solar Current (mA)</option>
+                        <option value="angles_deg">🧭 Tracker Angles (°)</option>
+                        <option value="imu_deg">📐 IMU Attitude (°)</option>
+                        <option value="temp_c">🌡 Temperature (°C)</option>
+                        <option value="light_lux">☀ Ambient Light (lx)</option>
+                        <option value="ml_pct">🧠 ML Classes (%)</option>
+                        <option value="spectrum">🌈 Spectrum (cts)</option>
+                    </select>
+                    <div class="switch-group" id="chartTypeSwitchGroup">
+                        <button class="switch-btn" data-chart="timeseries">〰 Time Series</button>
+                        <button class="switch-btn" data-chart="histogram">📈 Histogram</button>
+                        <button class="switch-btn active" data-chart="bar">📊 Bar Chart</button>
+                        <button class="switch-btn" data-chart="boxplot">📦 Box Plot</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Chart Canvas (X-Axis marks drawn directly inside canvas matching active chart mode) -->
+            <div class="chart-canvas-wrap">
+                <canvas id="telemetryChartCanvas" width="720" height="275"></canvas>
+            </div>
+
+            <!-- Unified Metric Selector & Live Statistical Readings Panel -->
+            <div class="stats-panel" style="margin-top:auto;">
+                <div class="stats-controls-row">
+                    <label style="font-size:11.5px; color:var(--text-muted); font-weight:600;">Metric:</label>
+                    <select id="focusMetricSelect" title="Metric shown in Statistical Readings below">
+                        <optgroup label="⚡ Power & Battery">
+                            <option value="panel_mw">Solar Power (mW)</option>
+                            <option value="panel_v">Solar Voltage (V)</option>
+                            <option value="battery_v">Battery Voltage (V)</option>
+                            <option value="panel_ma">Solar Current (mA)</option>
+                        </optgroup>
+                        <optgroup label="🧭 Angles & IMU">
+                            <option value="pan_deg">Servo Pan (°)</option>
+                            <option value="tilt_deg">Servo Tilt (°)</option>
+                            <option value="sun_azimuth_deg">Target Sun Az (°)</option>
+                            <option value="sun_elevation_deg">Target Sun El (°)</option>
+                            <option value="imu_pitch_deg">IMU Pitch (°)</option>
+                            <option value="imu_roll_deg">IMU Roll (°)</option>
+                        </optgroup>
+                        <optgroup label="🌤 Temp, Light & ML">
+                            <option value="panel_temp_c">Panel Temp (°C)</option>
+                            <option value="ambient_lux">Ambient Lux (lx)</option>
+                            <option value="ml_sun_pct">ML Sun (%)</option>
+                            <option value="ml_overcast_pct">ML Overcast (%)</option>
+                            <option value="ml_nolight_pct">ML No Light (%)</option>
+                            <option value="ml_indoor_pct">ML Indoor (%)</option>
+                            <option value="ml_artif_pct">ML Artificial (%)</option>
+                        </optgroup>
+                        <optgroup label="🌈 Spectrum (AS7343)">
+                            <option value="F1_405nm">F1 405nm (cts)</option>
+                            <option value="F2_425nm">F2 425nm (cts)</option>
+                            <option value="FZ_450nm">FZ 450nm (cts)</option>
+                            <option value="F3_475nm">F3 475nm (cts)</option>
+                            <option value="F4_515nm">F4 515nm (cts)</option>
+                            <option value="F5_550nm">F5 550nm (cts)</option>
+                            <option value="FY_555nm">FY 555nm (cts)</option>
+                            <option value="FXL_600nm">FXL 600nm (cts)</option>
+                            <option value="F6_640nm">F6 640nm (cts)</option>
+                            <option value="F7_690nm">F7 690nm (cts)</option>
+                            <option value="F8_745nm">F8 745nm (cts)</option>
+                            <option value="NIR_855nm">NIR 855nm (cts)</option>
+                            <option value="CLEAR_A">CLEAR A (cts)</option>
+                            <option value="CLEAR_B">CLEAR B (cts)</option>
+                        </optgroup>
+                    </select>
+
+                    <select id="histBinsSelect" title="Histogram Bin Count" style="display:none;">
+                        <option value="8">8 Bins</option>
+                        <option value="12" selected>12 Bins</option>
+                        <option value="20">20 Bins</option>
+                    </select>
+
+                    <select id="windowSizeSelect" title="Rolling Sample Window" style="margin-left:auto;">
+                        <option value="0" selected>Scale Window</option>
+                        <option value="50">Last 50</option>
+                        <option value="150">Last 150</option>
+                        <option value="500">Last 500</option>
+                    </select>
+                </div>
+
+                <div class="stats-strip">
+                    <div class="stat-pill"><span class="lbl">Metric</span><span id="stMetric" class="val">panel_mw</span></div>
+                    <div class="stat-pill"><span class="lbl">Count (N)</span><span id="stCount" class="val">0</span></div>
+                    <div class="stat-pill"><span class="lbl">Mean (μ)</span><span id="stMean" class="val">--</span></div>
+                    <div class="stat-pill"><span class="lbl">Std (σ)</span><span id="stStd" class="val">--</span></div>
+                    <div class="stat-pill"><span class="lbl">Min</span><span id="stMin" class="val">--</span></div>
+                    <div class="stat-pill"><span class="lbl">Q1 (25%)</span><span id="stQ1" class="val">--</span></div>
+                    <div class="stat-pill"><span class="lbl">Median</span><span id="stMedian" class="val">--</span></div>
+                    <div class="stat-pill"><span class="lbl">Q3 (75%)</span><span id="stQ3" class="val">--</span></div>
+                    <div class="stat-pill"><span class="lbl">Max</span><span id="stMax" class="val">--</span></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         3. BOTTOM BAR: Event Console Log & Local PC File Save Manager
+         ===================================================================== -->
+    <footer class="bottombar">
+        <!-- Left Half: Live System & Command Log -->
+        <div class="bottom-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span style="font-size:12.5px; font-weight:700;">📜 System & Telemetry Event Log</span>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <label style="font-size:11.5px; color:var(--text-muted); display:flex; align-items:center; gap:4px;">
+                        <input type="checkbox" id="logStreamToggle"> Log every packet
+                    </label>
+                    <label style="font-size:11.5px; color:var(--text-muted); display:flex; align-items:center; gap:4px;">
+                        <input type="checkbox" id="logAutoscrollToggle" checked> Auto-scroll
+                    </label>
+                    <button id="clearLogBtn" class="secondary sm">Clear Log</button>
+                </div>
+            </div>
+            <div id="logs" class="logs"></div>
+        </div>
+
+        <!-- Right Half: Save Data Panel -->
+        <div class="bottom-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span style="font-size:12.5px; font-weight:700;">💾 Save Data</span>
+                <div style="display:flex; gap:6px; align-items:center; margin-left:auto;">
+                    <span class="badge">Telemetry: <b id="pcRowCount">0</b> rows</span>
+                    <span class="badge">Spectrum: <b id="pcSpecCount">0</b> rows</span>
+                    <span id="recStateBadge" class="badge ok">● REC ACTIVE</span>
+                </div>
+            </div>
+
+            <div class="save-actions">
+                <button id="savePcCsvBtn" class="success sm">💾 Save Telemetry</button>
+                <button id="savePcSpecCsvBtn" class="success sm">💾 Save Spectrum</button>
+                <button id="savePcJsonBtn" class="sm">💾 Save JSON</button>
+                <button id="saveChartPngBtn" class="secondary sm">🖼 Save Chart</button>
+            </div>
+
+            <div class="save-actions" style="justify-content:space-between;">
+                <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+                    <button id="dlPiTelemBtn" class="secondary sm" type="button">⬇ Pi Telemetry</button>
+                    <button id="dlPiSpecBtn" class="secondary sm" type="button">⬇ Pi Spectrum</button>
+                </div>
+                <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-left:auto;">
+                    <button id="toggleRecBtn" class="warning sm">⏸ Pause Rec</button>
+                    <button id="clearBufferBtn" class="danger sm">🗑 Clear Buffer</button>
+                </div>
+            </div>
+
+            <div class="save-actions" style="border-top:1px solid var(--border); padding-top:6px;">
+                <label style="font-size:11.5px; color:#065f46; font-weight:600; display:flex; align-items:center; gap:5px;">
+                    <input type="checkbox" id="autoDiskSaveToggle" checked>
+                    Also write directly to <code style="color:#1e40af; font-weight:700;">Web view\saved_data\</code> when PC server is active
+                </label>
+            </div>
+        </div>
+    </footer>
+
+    <script src="client.js"></script>
+</body>
+</html>
+
